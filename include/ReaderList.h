@@ -1,29 +1,26 @@
-#pragma once
-#include "Book.h"
+#include "Reader.h"
 
 struct node{
-    Book data;
+    Reader data;
     node *next;
 };
 
-class BookList{
+class ReaderList{
     private:
        node *head;
        node *tail;
     public:
-       BookList();
+       ReaderList();
        bool empty();
-       void display();
+       node* makeNode(Reader);
        void addFirst();
        void addLast();
        void addAtPosition(int);
        void removeFirst();
        void removeLast();
        void removeAtPosition(int);
-       void updateBook();
-       void searchByID();
-       void searchByTitle();
-       void seachByAuthor();
-       void sortBooks();
-       node *makeNode(Book);
+       void searchById();
+       void searchByName();
+       void sort();
+       void display();
 };
