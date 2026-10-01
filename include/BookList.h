@@ -1,19 +1,19 @@
 #pragma once
 #include "Book.h"
 
-struct node{
+struct BookNode{
     Book data;
-    node *next;
+    BookNode *next;
 };
 
 class BookList{
     private:
-       node *head;
-       node *tail;
+       BookNode *head;
+       BookNode *tail;
     public:
        BookList();
        bool empty();
-       node *makeNode(Book);
+       BookNode* makeNode(Book);
        void display();
        void addFirst();
        void addLast();

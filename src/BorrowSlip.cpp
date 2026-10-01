@@ -11,6 +11,22 @@ BorrowSlip::BorrowSlip(){
     status = "";
 }
 
+string BorrowSlip::getSlipID(){
+    return slipID;
+}
+
+string BorrowSlip::getBookID(){
+    return bookID;
+}
+
+string BorrowSlip::getReaderID(){
+    return readerID;
+}
+
+string BorrowSlip::getStatus(){
+    return status;
+}
+
 void BorrowSlip::input(){
     cout << "Nhap ma phieu: "; cin >> slipID;
     cout << "Nhap ma doc gia: "; cin >> readerID;

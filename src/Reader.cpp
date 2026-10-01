@@ -11,6 +11,14 @@ Reader::Reader(){
     phoneNumber = "";
 }
 
+string Reader::getId(){
+    return id;
+}
+
+string Reader::getName(){
+    return name;
+}
+
 void Reader::input(){
     cout << "Nhap ma doc gia: "; cin >> id;
     cin.ignore();
