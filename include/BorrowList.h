@@ -1,18 +1,18 @@
 #include "BorrowSlip.h"
 
-struct node{
+struct BorrowNode{
     BorrowSlip data;
-    node* next;
+    BorrowNode* next;
 };
 
 class BorrowList{
     private:
-       node* head;
-       node* tail;
+       BorrowNode* head;
+       BorrowNode* tail;
     public:
        BorrowList();
        bool empty();
-       node* makeNode(BorrowSlip);
+       BorrowNode* makeNode(BorrowSlip);
        void addFirst();
        void addLast();
        void addAtPosition(int);

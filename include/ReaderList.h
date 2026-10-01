@@ -1,18 +1,18 @@
 #include "Reader.h"
 
-struct node{
+struct ReaderNode{
     Reader data;
-    node *next;
+    ReaderNode *next;
 };
 
 class ReaderList{
     private:
-       node *head;
-       node *tail;
+       ReaderNode *head;
+       ReaderNode *tail;
     public:
        ReaderList();
        bool empty();
-       node* makeNode(Reader);
+       ReaderNode* makeNode(Reader);
        void addFirst();
        void addLast();
        void addAtPosition(int);

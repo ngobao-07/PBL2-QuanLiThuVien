@@ -12,6 +12,9 @@ class Book{
        int availableQuantity;
     public:
        Book();
+       string getBookID();
+       string getTitle();
+       string getAuthor();
        void input();
        void output();
 };

@@ -13,6 +13,10 @@ class BorrowSlip{
        string status;
     public:
        BorrowSlip();
+       string getSlipID();
+       string getBookID();
+       string getReaderID();
+       string getStatus();
        void input();
        void output();
 };

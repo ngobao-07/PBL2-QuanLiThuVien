@@ -11,6 +11,8 @@ class Reader{
        string phoneNumber;
     public:
        Reader();
+       string getId();
+       string getName();
        void input();
        void output();
 };

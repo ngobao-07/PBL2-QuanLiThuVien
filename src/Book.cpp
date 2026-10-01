@@ -10,6 +10,18 @@ Book::Book(){
     availableQuantity = 0;
 }
 
+string Book::getBookID(){
+    return bookID;
+}
+
+string Book::getTitle(){
+    return title;
+}
+
+string Book::getAuthor(){
+    return author;
+}
+
 void Book::input(){
     cout << "Nhap ma sach: "; cin >> bookID;
     cin.ignore();
