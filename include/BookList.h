@@ -1,5 +1,7 @@
 #pragma once
+#include <string>
 #include "Book.h"
+using namespace std;
 
 struct BookNode{
     Book data;
@@ -26,4 +28,6 @@ class BookList{
        void searchByTitle();
        void seachByAuthor();
        void sortBooks();
+       void saveToFile(const string& filePath);
+       void loadFromFile(const string& filePath);
 };

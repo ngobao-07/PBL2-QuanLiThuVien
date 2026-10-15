@@ -1,7 +1,26 @@
 #include "../include/BookList.h"
 #include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
 
 using namespace std;
+
+namespace {
+    vector<string> splitString(const string& line, char delimiter)
+    {
+        vector<string> parts;
+        string item;
+        istringstream stream(line);
+
+        while (getline(stream, item, delimiter))
+        {
+            parts.push_back(item);
+        }
+
+        return parts;
+    }
+}
 
 BookList::BookList()
 {
@@ -338,4 +357,80 @@ void BookList::sortBooks()
     }
 
     cout << "Sap xep thanh cong!" << endl;
+}
+
+void BookList::saveToFile(const string& filePath)
+{
+    ofstream out(filePath.c_str());
+    if (!out)
+    {
+        cout << "Khong the mo file de luu danh sach sach!" << endl;
+        return;
+    }
+
+    BookNode* p = head;
+    while (p != NULL)
+    {
+        out << p->data.getBookID() << "|"
+            << p->data.getTitle() << "|"
+            << p->data.getAuthor() << "|"
+            << p->data.getCategory() << "|"
+            << p->data.getQuantity() << "|"
+            << p->data.getAvailableQuantity() << endl;
+        p = p->next;
+    }
+
+    cout << "Da luu danh sach sach vao file!" << endl;
+}
+
+void BookList::loadFromFile(const string& filePath)
+{
+    ifstream in(filePath.c_str());
+    if (!in)
+    {
+        cout << "Khong tim thay file sach!" << endl;
+        return;
+    }
+
+    while (!empty())
+    {
+        removeFirst();
+    }
+
+    string line;
+    while (getline(in, line))
+    {
+        if (line.empty())
+        {
+            continue;
+        }
+
+        vector<string> parts = splitString(line, '|');
+        if (parts.size() != 6)
+        {
+            continue;
+        }
+
+        Book book;
+        book.setBookID(parts[0]);
+        book.setTitle(parts[1]);
+        book.setAuthor(parts[2]);
+        book.setCategory(parts[3]);
+        book.setQuantity(stoi(parts[4]));
+        book.setAvailableQuantity(stoi(parts[5]));
+
+        BookNode* newNode = makeNode(book);
+        if (empty())
+        {
+            head = newNode;
+            tail = newNode;
+        }
+        else
+        {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    cout << "Da tai danh sach sach tu file!" << endl;
 }

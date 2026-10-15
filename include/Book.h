@@ -15,6 +15,15 @@ class Book{
        string getBookID();
        string getTitle();
        string getAuthor();
+       string getCategory();
+       int getQuantity();
+       int getAvailableQuantity();
+       void setBookID(const string& id);
+       void setTitle(const string& value);
+       void setAuthor(const string& value);
+       void setCategory(const string& value);
+       void setQuantity(int value);
+       void setAvailableQuantity(int value);
        void input();
        void output();
 };

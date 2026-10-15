@@ -54,6 +54,8 @@ void Library::menu(){
                     cout << "6. Tim sach theo ten" << endl;
                     cout << "7. Sua sach" << endl;
                     cout << "8. Sap xep sach" << endl;
+                    cout << "9. Luu danh sach vao file" << endl;
+                    cout << "10. Tai danh sach tu file" << endl;
                     cout << "0. Quay lai" << endl;
                     sub = readIntChoice("Chon: ");
 
@@ -86,6 +88,12 @@ void Library::menu(){
                         case 8:
                             books.sortBooks();
                             break;
+                        case 9:
+                            books.saveToFile("data/books.txt");
+                            break;
+                        case 10:
+                            books.loadFromFile("data/books.txt");
+                            break;
                         case 0:
                             break;
                         default:
@@ -105,6 +113,8 @@ void Library::menu(){
                     cout << "3. Tim doc gia theo ma" << endl;
                     cout << "4. Tim doc gia theo ten" << endl;
                     cout << "5. Sap xep doc gia" << endl;
+                    cout << "6. Luu danh sach vao file" << endl;
+                    cout << "7. Tai danh sach tu file" << endl;
                     cout << "0. Quay lai" << endl;
                     sub = readIntChoice("Chon: ");
 
@@ -125,6 +135,12 @@ void Library::menu(){
                         case 5:
                             readers.sort();
                             break;
+                        case 6:
+                            readers.saveToFile("data/readers.txt");
+                            break;
+                        case 7:
+                            readers.loadFromFile("data/readers.txt");
+                            break;
                         case 0:
                             break;
                         default:
@@ -144,6 +160,10 @@ void Library::menu(){
                     cout << "3. Tim phieu theo ma" << endl;
                     cout << "4. Tim theo ma doc gia" << endl;
                     cout << "5. Tim theo ma sach" << endl;
+                    cout << "6. Tra sach" << endl;
+                    cout << "7. Xoa phieu muon" << endl;
+                    cout << "8. Luu danh sach vao file" << endl;
+                    cout << "9. Tai danh sach tu file" << endl;
                     cout << "0. Quay lai" << endl;
                     sub = readIntChoice("Chon: ");
 
@@ -163,6 +183,18 @@ void Library::menu(){
                             break;
                         case 5:
                             borrows.searchByBookId();
+                            break;
+                        case 6:
+                            borrows.returnBook();
+                            break;
+                        case 7:
+                            borrows.removeById();
+                            break;
+                        case 8:
+                            borrows.saveToFile("data/borrow_slips.txt");
+                            break;
+                        case 9:
+                            borrows.loadFromFile("data/borrow_slips.txt");
                             break;
                         case 0:
                             break;

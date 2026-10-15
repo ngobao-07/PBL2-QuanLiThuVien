@@ -1,3 +1,5 @@
+#pragma once
+
 #include <string>
 
 using namespace std;
@@ -17,6 +19,16 @@ class BorrowSlip{
        string getBookID();
        string getReaderID();
        string getStatus();
+       string getBorrowDate();
+       string getDueDate();
+       string getReturnDate();
+       void setSlipID(const string& newSlipID);
+       void setBookID(const string& newBookID);
+       void setReaderID(const string& newReaderID);
+       void setBorrowDate(const string& newBorrowDate);
+       void setDueDate(const string& newDueDate);
+       void setStatus(const string& newStatus);
+       void setReturnDate(const string& newReturnDate);
        void input();
        void output();
 };

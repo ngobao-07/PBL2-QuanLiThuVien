@@ -1,0 +1,12 @@
+R001|Nguyen Minh Anh|12-03-2005|12 Le Loi, Da Nang|0905123001
+R002|Tran Quoc Bao|25-07-2004|45 Nguyen Van Linh, Da Nang|0905123002
+R003|Le Thu Ha|08-11-2005|18 Tran Phu, Da Nang|0905123003
+R004|Pham Gia Huy|30-01-2006|72 Dien Bien Phu, Da Nang|0905123004
+R005|Vo Ngoc Lan|16-09-2004|21 Nguyen Tri Phuong, Da Nang|0905123005
+R006|Dang Tuan Kiet|05-05-2005|9 Hoang Dieu, Da Nang|0905123006
+R007|Bui Phuong Linh|19-12-2005|33 Hai Phong, Da Nang|0905123007
+R008|Hoang Duc Minh|02-06-2004|64 Ong Ich Khiem, Da Nang|0905123008
+R009|Do Khanh Vy|14-04-2006|27 Nguyen Chi Thanh, Da Nang|0905123009
+R010|Nguyen Thanh Tung|23-08-2005|51 Ton Duc Thang, Da Nang|0905123010
+R011|Truong My Duyen|11-02-2004|6 Phan Chau Trinh, Da Nang|0905123011
+R012|Phan Hoang Nam|29-10-2005|80 Le Duan, Da Nang|0905123012
