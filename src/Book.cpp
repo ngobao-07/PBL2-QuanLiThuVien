@@ -22,6 +22,42 @@ string Book::getAuthor(){
     return author;
 }
 
+string Book::getCategory(){
+    return category;
+}
+
+int Book::getQuantity(){
+    return quantity;
+}
+
+int Book::getAvailableQuantity(){
+    return availableQuantity;
+}
+
+void Book::setBookID(const string& id){
+    bookID = id;
+}
+
+void Book::setTitle(const string& value){
+    title = value;
+}
+
+void Book::setAuthor(const string& value){
+    author = value;
+}
+
+void Book::setCategory(const string& value){
+    category = value;
+}
+
+void Book::setQuantity(int value){
+    quantity = value;
+}
+
+void Book::setAvailableQuantity(int value){
+    availableQuantity = value;
+}
+
 void Book::input(){
     cout << "Nhap ma sach: "; cin >> bookID;
     cin.ignore();

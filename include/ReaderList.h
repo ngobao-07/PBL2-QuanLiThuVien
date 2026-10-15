@@ -1,3 +1,6 @@
+#pragma once
+
+#include <string>
 #include "Reader.h"
 
 struct ReaderNode{
@@ -23,4 +26,6 @@ class ReaderList{
        void searchByName();
        void sort();
        void display();
+       void saveToFile(const std::string& filePath);
+       void loadFromFile(const std::string& filePath);
 };

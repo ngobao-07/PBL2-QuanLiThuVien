@@ -19,6 +19,38 @@ string Reader::getName(){
     return name;
 }
 
+string Reader::getBirth(){
+    return birth;
+}
+
+string Reader::getAddress(){
+    return address;
+}
+
+string Reader::getPhoneNumber(){
+    return phoneNumber;
+}
+
+void Reader::setId(const string& value){
+    id = value;
+}
+
+void Reader::setName(const string& value){
+    name = value;
+}
+
+void Reader::setBirth(const string& value){
+    birth = value;
+}
+
+void Reader::setAddress(const string& value){
+    address = value;
+}
+
+void Reader::setPhoneNumber(const string& value){
+    phoneNumber = value;
+}
+
 void Reader::input(){
     cout << "Nhap ma doc gia: "; cin >> id;
     cin.ignore();

@@ -1,7 +1,26 @@
 #include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
 #include "../include/ReaderList.h"
 
 using namespace std;
+
+namespace {
+    vector<string> splitReaderString(const string& line, char delimiter)
+    {
+        vector<string> parts;
+        string item;
+        istringstream stream(line);
+
+        while (getline(stream, item, delimiter))
+        {
+            parts.push_back(item);
+        }
+
+        return parts;
+    }
+}
 
 ReaderList::ReaderList(){
     head = NULL;
@@ -257,6 +276,80 @@ void ReaderList::sort(){
             }
         }
     }
+}
+
+void ReaderList::saveToFile(const string& filePath)
+{
+    ofstream out(filePath.c_str());
+    if (!out)
+    {
+        cout << "Khong the mo file de luu danh sach doc gia!" << endl;
+        return;
+    }
+
+    ReaderNode* p = head;
+    while (p != NULL)
+    {
+        out << p->data.getId() << "|"
+            << p->data.getName() << "|"
+            << p->data.getBirth() << "|"
+            << p->data.getAddress() << "|"
+            << p->data.getPhoneNumber() << endl;
+        p = p->next;
+    }
+
+    cout << "Da luu danh sach doc gia vao file!" << endl;
+}
+
+void ReaderList::loadFromFile(const string& filePath)
+{
+    ifstream in(filePath.c_str());
+    if (!in)
+    {
+        cout << "Khong tim thay file doc gia!" << endl;
+        return;
+    }
+
+    while (!empty())
+    {
+        removeFirst();
+    }
+
+    string line;
+    while (getline(in, line))
+    {
+        if (line.empty())
+        {
+            continue;
+        }
+
+        vector<string> parts = splitReaderString(line, '|');
+        if (parts.size() != 5)
+        {
+            continue;
+        }
+
+        Reader reader;
+        reader.setId(parts[0]);
+        reader.setName(parts[1]);
+        reader.setBirth(parts[2]);
+        reader.setAddress(parts[3]);
+        reader.setPhoneNumber(parts[4]);
+
+        ReaderNode* newNode = makeNode(reader);
+        if (empty())
+        {
+            head = newNode;
+            tail = newNode;
+        }
+        else
+        {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    cout << "Da tai danh sach doc gia tu file!" << endl;
 
     cout << "Sap xep thanh cong!" << endl;
 }

@@ -1,0 +1,12 @@
+B001|Doraemon tap 1|Fujiko F Fujio|Truyen tranh|10|8
+B002|Doraemon tap 2|Fujiko F Fujio|Truyen tranh|8|7
+B003|Mat biec|Nguyen Nhat Anh|Tieu thuyet|12|10
+B004|Cho toi xin mot ve di tuoi tho|Nguyen Nhat Anh|Tieu thuyet|10|9
+B005|De men phieu luu ky|To Hoai|Thieu nhi|15|14
+B006|So do|Vu Trong Phung|Van hoc Viet Nam|7|7
+B007|Tat den|Ngo Tat To|Van hoc Viet Nam|9|8
+B008|Harry Potter va Hon da Phu thuy|J K Rowling|Fantasy|10|9
+B009|Nha gia kim|Paulo Coelho|Tieu thuyet|8|7
+B010|Lap trinh C++ co ban|Pham Van At|Cong nghe thong tin|6|6
+B011|Dac nhan tam|Dale Carnegie|Ky nang song|11|10
+B012|Tuoi tre dang gia bao nhieu|Rosie Nguyen|Ky nang song|9|9
