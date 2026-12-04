@@ -15,13 +15,13 @@ class BorrowSlip{
        string status;
     public:
        BorrowSlip();
-       string getSlipID();
-       string getBookID();
-       string getReaderID();
-       string getStatus();
-       string getBorrowDate();
-       string getDueDate();
-       string getReturnDate();
+       string getSlipID() const;
+       string getBookID() const;
+       string getReaderID() const;
+       string getStatus() const;
+       string getBorrowDate() const;
+       string getDueDate() const;
+       string getReturnDate() const;
        void setSlipID(const string& newSlipID);
        void setBookID(const string& newBookID);
        void setReaderID(const string& newReaderID);
@@ -29,6 +29,4 @@ class BorrowSlip{
        void setDueDate(const string& newDueDate);
        void setStatus(const string& newStatus);
        void setReturnDate(const string& newReturnDate);
-       void input();
-       void output();
 };

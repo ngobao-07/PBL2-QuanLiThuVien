@@ -1,4 +1,3 @@
-#include <iostream>
 #include "../include/Book.h"
 
 Book::Book(){
@@ -10,27 +9,27 @@ Book::Book(){
     availableQuantity = 0;
 }
 
-string Book::getBookID(){
+string Book::getBookID() const{
     return bookID;
 }
 
-string Book::getTitle(){
+string Book::getTitle() const{
     return title;
 }
 
-string Book::getAuthor(){
+string Book::getAuthor() const{
     return author;
 }
 
-string Book::getCategory(){
+string Book::getCategory() const{
     return category;
 }
 
-int Book::getQuantity(){
+int Book::getQuantity() const{
     return quantity;
 }
 
-int Book::getAvailableQuantity(){
+int Book::getAvailableQuantity() const{
     return availableQuantity;
 }
 
@@ -57,22 +56,3 @@ void Book::setQuantity(int value){
 void Book::setAvailableQuantity(int value){
     availableQuantity = value;
 }
-
-void Book::input(){
-    cout << "Nhap ma sach: "; cin >> bookID;
-    cin.ignore();
-    cout << "Nhap ten sach: "; getline(cin, title);
-    cout << "Nhap ten tac gia: "; getline(cin, author);
-    cout << "Nhap the loai sach: "; getline(cin, category);
-    cout << "Nhap so luong sach: "; cin >> quantity;
-    availableQuantity = quantity;
-}
-
-void Book::output(){
-    cout << "Ma sach: " << bookID << endl;
-    cout << "Ten sach: " << title << endl;
-    cout << "Tac gia: " << author << endl;
-    cout << "The loai: " << category << endl;
-    cout << "Tong so luong sach: " << quantity << endl;
-    cout << "So luong con: " << availableQuantity << endl;
-};

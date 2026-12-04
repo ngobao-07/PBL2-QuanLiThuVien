@@ -3,12 +3,24 @@
 #include "BookList.h"
 #include "ReaderList.h"
 #include "BorrowList.h"
+#include <string>
 
 class Library{
     private:
-        BookList books;
-        ReaderList readers;
-        BorrowList borrows;
+        BookList bookList;
+        ReaderList readerList;
+        BorrowList borrowList;
     public:
-        void menu();
+        BookList& books();
+        const BookList& books() const;
+        ReaderList& readers();
+        const ReaderList& readers() const;
+        BorrowList& borrows();
+        const BorrowList& borrows() const;
+
+        bool removeBook(const string& id, string& error);
+        bool removeReader(const string& id, string& error);
+        bool createBorrow(const BorrowSlip& slip, string& error);
+        bool returnBorrow(const string& slipId, const string& returnDate, string& error);
+        bool removeBorrow(const string& slipId, string& error);
 };

@@ -1,0 +1,229 @@
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include "BorrowDialog.h"
+#include "ReaderDialog.h"
+#include "../include/Library.h"
+
+#include <QStringList>
+#include <QMessageBox>
+#include <QTableWidgetItem>
+#include <QFileDialog>
+#include <cstddef>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+namespace{
+    QString toQString(const string& value){
+        return QString::fromStdString(value);
+    }
+
+    string toString(const QString& value){
+        return value.toStdString();
+    }
+}
+
+MainWindow::MainWindow(Library& library, QWidget *parent) :
+    QMainWindow(parent),
+    ui(new Ui::MainWindow),
+    m_library(library){
+    ui->setupUi(this);
+    ui->tableBooks->setHorizontalHeaderLabels(QStringList() << "Mã sách" << "Tên sách" << "Tác giả" << "Thể loại" << "Số lượng" << "Còn lại");
+    ui->tableBooks->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->tableBooks->setSelectionBehavior(QAbstractItemView::SelectRows);
+    ui->tableBooks->setSelectionMode(QAbstractItemView::SingleSelection);
+    renderBooks();
+}
+
+MainWindow::~MainWindow(){
+    delete ui;
+}
+
+void MainWindow::on_btnAdd_clicked(){
+    Book book;
+    book.setBookID(toString(ui->txtBookId->text().trimmed()));
+    book.setTitle(toString(ui->txtTitle->text().trimmed()));
+    book.setAuthor(toString(ui->txtAuthor->text().trimmed()));
+    book.setCategory(toString(ui->txtCategory->text().trimmed()));
+
+    bool quantityOK = false;
+    bool availableOK = false;
+    const int quantity = ui->txtQuantity->text().toInt(&quantityOK);
+    const int available = ui->txtAvailable->text().toInt(&availableOK);
+    if(!quantityOK || !availableOK){
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Hãy kiểm tra lại tổng số và còn lại.");
+        return;
+    }
+    book.setQuantity(quantity);
+    book.setAvailableQuantity(available);
+
+    string error;
+    bool saved = false;
+    if(editingRow >= 0){
+        const vector<Book> books = m_library.books().records();
+        if(editingRow >= static_cast<int>(books.size())){
+            QMessageBox::critical(this, "Lỗi cập nhật", "Không tìm thấy sách đang được sửa.");
+            return;
+        }
+        saved = m_library.books().updateRecord(books[editingRow].getBookID(), book, error);
+    }else{
+        saved = m_library.books().addRecord(book, error);
+    }
+    if(!saved){
+        QMessageBox::warning(this, "Không thể lưu sách", QString::fromStdString(error));
+        return;
+    }
+    renderBooks();
+    clearBookForm();
+}
+
+void MainWindow::on_btnSave_clicked(){
+    const QString filePath = QFileDialog::getSaveFileName(this, "Lưu danh sách sách", "books.txt", "Text File (*.txt)");
+    if(filePath.isEmpty()){
+        return;
+    }
+    string error;
+    if(!m_library.books().saveToFile(toString(filePath), error)){
+        QMessageBox::critical(this, "Lỗi lưu file", QString::fromStdString(error));
+        return;
+    }
+    QMessageBox::information(this, "Đã lưu", "Danh sách đã được lưu.");
+}
+
+void MainWindow::on_btnReload_clicked(){
+    const QString filePath = QFileDialog::getOpenFileName(this, "Mở danh sách sách", QString(), "Text Files (*.txt)");
+    if(filePath.isEmpty()){
+        return;
+    }
+    string error;
+    if(!m_library.books().loadFromFile(toString(filePath), error)){
+        QMessageBox::warning(this, "File không hợp lệ", QString::fromStdString(error));
+        return;
+    }
+    renderBooks();
+    clearBookForm();
+    QMessageBox::information(this, "Đã đọc file", "Danh sách sách đã được tải.");
+}
+
+void MainWindow::on_btnSearch_clicked(){
+    const QString query = ui->txtSearch->text().trimmed();
+    int visibleRows = 0;
+    for(int row = 0; row < ui->tableBooks->rowCount(); ++row){
+        const QTableWidgetItem *id = ui->tableBooks->item(row, 0);
+        const QTableWidgetItem *title = ui->tableBooks->item(row, 1);
+        const bool matches = query.isEmpty() ||
+            (id != nullptr && id->text().contains(query, Qt::CaseInsensitive)) ||
+            (title != nullptr && title->text().contains(query, Qt::CaseInsensitive));
+        ui->tableBooks->setRowHidden(row, !matches);
+        if(matches){
+            ++visibleRows;
+        }
+    }
+    if(!query.isEmpty() && visibleRows == 0){
+        QMessageBox::information(this, "Không tìm thấy", "Không có sách khớp với từ khóa.");
+    }
+}
+
+void MainWindow::on_btnShowAll_clicked(){
+    ui->txtSearch->clear();
+    for(int row = 0; row < ui->tableBooks->rowCount(); ++row){
+        ui->tableBooks->setRowHidden(row, false);
+    }
+}
+
+void MainWindow::on_btnDelete_clicked(){
+    const int row = ui->tableBooks->currentRow();
+    const vector<Book> books = m_library.books().records();
+    if(row < 0 || row >= static_cast<int>(books.size())){
+        QMessageBox::warning(this, "Chưa chọn sách", "Hãy chọn một dòng sách cần xóa.");
+        return;
+    }
+    if(QMessageBox::question(this, "Xác nhận xóa", "Bạn có chắc muốn xóa sách đã chọn?") != QMessageBox::Yes){
+        return;
+    }
+    string error;
+    if(!m_library.removeBook(books[row].getBookID(), error)){
+        QMessageBox::warning(this, "Không thể xóa sách", QString::fromStdString(error));
+        return;
+    }
+    renderBooks();
+    clearBookForm();
+}
+
+void MainWindow::on_btnEdit_clicked(){
+    const int row = ui->tableBooks->currentRow();
+    const vector<Book> books = m_library.books().records();
+    if(row < 0 || row >= static_cast<int>(books.size())){
+        QMessageBox::warning(this, "Chưa chọn sách", "Hãy chọn dòng sách cần sửa.");
+        return;
+    }
+    const Book& book = books[row];
+    ui->txtBookId->setText(toQString(book.getBookID()));
+    ui->txtTitle->setText(toQString(book.getTitle()));
+    ui->txtAuthor->setText(toQString(book.getAuthor()));
+    ui->txtCategory->setText(toQString(book.getCategory()));
+    ui->txtQuantity->setText(QString::number(book.getQuantity()));
+    ui->txtAvailable->setText(QString::number(book.getAvailableQuantity()));
+    editingRow = row;
+    ui->btnAdd->setText("Cập nhật sách");
+    ui->btnSort->setEnabled(false);
+}
+
+void MainWindow::on_btnClear_clicked(){
+    clearBookForm();
+}
+
+void MainWindow::on_btnSort_clicked(){
+    const int sortColumn = ui->comboSortColumn->currentIndex();
+    m_library.books().sortByColumn(sortColumn);
+    renderBooks();
+    on_btnSearch_clicked();
+}
+
+void MainWindow::on_btnBorrowManagement_clicked(){
+    if(m_library.books().empty()){
+        QMessageBox::warning(this, "Chưa có danh sách sách", "Hãy mở danh sách sách trước khi lập phiếu mượn.");
+        return;
+    }
+    BorrowDialog dialog(m_library, this);
+    dialog.exec();
+    renderBooks();
+}
+
+void MainWindow::on_btnReaderManagement_clicked(){
+    ReaderDialog dialog(m_library, this);
+    dialog.exec();
+}
+
+void MainWindow::clearBookForm(){
+    ui->txtBookId->clear();
+    ui->txtTitle->clear();
+    ui->txtAuthor->clear();
+    ui->txtCategory->clear();
+    ui->txtQuantity->clear();
+    ui->txtAvailable->clear();
+    editingRow = -1;
+    ui->btnAdd->setText("Thêm sách");
+    ui->btnSort->setEnabled(true);
+}
+
+void MainWindow::renderBooks(){
+    const vector<Book> books = m_library.books().records();
+    ui->tableBooks->setRowCount(static_cast<int>(books.size()));
+    for(int row = 0; row < static_cast<int>(books.size()); ++row){
+        const Book& book = books[static_cast<size_t>(row)];
+        const QStringList values{
+            toQString(book.getBookID()),
+            toQString(book.getTitle()),
+            toQString(book.getAuthor()),
+            toQString(book.getCategory()),
+            QString::number(book.getQuantity()),
+            QString::number(book.getAvailableQuantity())
+        };
+        for(int column = 0; column < values.size(); ++column){
+            ui->tableBooks->setItem(row, column, new QTableWidgetItem(values[column]));
+        }
+        ui->tableBooks->setRowHidden(row, false);
+    }
+}

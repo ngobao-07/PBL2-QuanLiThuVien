@@ -1,0 +1,50 @@
+#ifndef BORROWDIALOG_H
+#define BORROWDIALOG_H
+
+#include <QDialog>
+#include <QString>
+
+class Library;
+class QLineEdit;
+class QPushButton;
+class QTableWidget;
+class QTableWidgetItem;
+
+class BorrowDialog : public QDialog{
+    Q_OBJECT
+
+public:
+    explicit BorrowDialog(Library& library, QWidget *parent = nullptr);
+
+private slots:
+    void addBorrow();
+    void returnBook();
+    void deleteBorrow();
+    void searchRecords();
+    void showAllRecords();
+    void openBorrowFile();
+    void saveBorrowFile();
+    void openReaderFile();
+
+private:
+    void buildInterface();
+    void renderRecords();
+    void clearForm();
+    bool loadBorrowFile(const QString& filePath, bool showMessages);
+    bool loadReaderFile(const QString& filePath, bool showMessages);
+    QString findDefaultFile(const QString& fileName) const;
+
+    Library& m_library;
+    QTableWidget *m_borrowTable;
+    QLineEdit *m_slipIdEdit;
+    QLineEdit *m_readerIdEdit;
+    QLineEdit *m_bookIdEdit;
+    QLineEdit *m_borrowDateEdit;
+    QLineEdit *m_dueDateEdit;
+    QLineEdit *m_searchEdit;
+    QPushButton *m_readerFileButton;
+    QString m_borrowFilePath;
+    QString m_readerFilePath;
+};
+
+#endif

@@ -1,34 +1,21 @@
 #pragma once
 
 #include <string>
+#include <vector>
 #include "BorrowSlip.h"
+#include "LinkedList.h"
 using namespace std;
 
-struct BorrowNode{
-    BorrowSlip data;
-    BorrowNode* next;
-};
+using BorrowNode = LinkedListNode<BorrowSlip>;
 
-class BorrowList{
-    private:
-       BorrowNode* head;
-       BorrowNode* tail;
+class BorrowList : public LinkedList<BorrowSlip>{
     public:
-       BorrowList();
-       bool empty();
-       BorrowNode* makeNode(BorrowSlip);
-       void addFirst();
-       void addLast();
-       void addAtPosition(int);
-       void removeFirst();
-       void removeLast();
-       void removeAtPosition(int);
-       void removeById();
-       void returnBook();
-       void searchById();
-       void searchByReaderId();
-       void searchByBookId();
-       void display();
-       void saveToFile(const string& filePath);
-       void loadFromFile(const string& filePath);
+       vector<BorrowSlip> records() const;
+       BorrowSlip* findById(const string& id);
+       const BorrowSlip* findById(const string& id) const;
+       bool addRecord(const BorrowSlip& slip, string& error);
+       bool removeRecordById(const string& id);
+       bool loadFromFile(const string& filePath, string& error);
+       bool saveToFile(const string& filePath, string& error) const;
+
 };

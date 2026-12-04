@@ -1,31 +1,24 @@
 #pragma once
 
 #include <string>
+#include <vector>
 #include "Reader.h"
+#include "LinkedList.h"
 
-struct ReaderNode{
-    Reader data;
-    ReaderNode *next;
-};
+using namespace std;
 
-class ReaderList{
-    private:
-       ReaderNode *head;
-       ReaderNode *tail;
+using ReaderNode = LinkedListNode<Reader>;
+
+class ReaderList : public LinkedList<Reader>{
     public:
-       ReaderList();
-       bool empty();
-       ReaderNode* makeNode(Reader);
-       void addFirst();
-       void addLast();
-       void addAtPosition(int);
-       void removeFirst();
-       void removeLast();
-       void removeAtPosition(int);
-       void searchById();
-       void searchByName();
-       void sort();
-       void display();
-       void saveToFile(const std::string& filePath);
-       void loadFromFile(const std::string& filePath);
+       vector<Reader> records() const;
+       Reader* findById(const string& id);
+       const Reader* findById(const string& id) const;
+       bool addRecord(const Reader& reader, string& error);
+       bool updateRecord(const string& id, const Reader& reader, string& error);
+       bool removeRecordById(const string& id);
+       bool loadFromFile(const string& filePath, string& error);
+       bool saveToFile(const string& filePath, string& error) const;
+       void sortByColumn(int column);
+
 };

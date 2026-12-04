@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Quản lý thư viện - Sách</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralwidget { background: #17191d; color: #e5e7eb; }
+QLabel { color: #e5e7eb; font-size: 10pt; }
+QLabel#lblPageTitle { color: #f9fafb; font-size: 20px; font-weight: 700; padding: 4px 0; }
+QGroupBox { background: #202329; color: #f3f4f6; border: 1px solid #3b404a; border-radius: 6px; margin-top: 12px; padding-top: 12px; font-size: 10pt; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 6px; color: #f3f4f6; }
+QLineEdit, QComboBox { min-height: 34px; padding: 3px 9px; border: 1px solid #4b515d; border-radius: 4px; background: #2b2f36; color: #f3f4f6; selection-background-color: #2563eb; selection-color: white; font-size: 10pt; }
+QLineEdit:focus, QComboBox:focus { border: 1px solid #60a5fa; }
+QLineEdit::placeholder { color: #a1a8b3; }
+QPushButton { min-height: 34px; padding: 4px 13px; border: 1px solid #4b515d; border-radius: 4px; background: #30343c; color: #f3f4f6; font-size: 10pt; }
+QPushButton:hover { background: #3b414b; }
+QPushButton:disabled { color: #8b929e; background: #292c32; }
+QPushButton#btnAdd { background: #2563eb; color: white; border: 1px solid #2563eb; font-weight: 600; }
+QPushButton#btnAdd:hover { background: #1d4ed8; }
+QPushButton#btnDelete { color: #fca5a5; }
+QTableWidget { background: #202329; color: #f3f4f6; alternate-background-color: #252930; gridline-color: #3b404a; border: 1px solid #3b404a; font-size: 10pt; }
+QTableWidget::item { padding: 6px; }
+QTableWidget::item:selected { background: #1d4ed8; color: white; }
+QHeaderView::section { background: #30343c; color: #f3f4f6; padding: 9px; border: none; border-right: 1px solid #454b56; border-bottom: 1px solid #454b56; font-size: 10pt; font-weight: 600; }</string>
+   </property>
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>12</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>14</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>14</number>
+    </property>
+    <item>
+     <widget class="QLabel" name="lblPageTitle">
+      <property name="styleSheet">
+       <string notr="true">font-size: 20px; font-weight: 700; color: #f9fafb; padding: 4px 0;</string>
+      </property>
+      <property name="text">
+       <string>Quản lý sách</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="groupBox">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="title">
+       <string>Thông tin sách</string>
+      </property>
+      <layout class="QVBoxLayout" name="bookInfoLayout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <item>
+        <layout class="QGridLayout" name="bookFieldsLayout">
+         <property name="horizontalSpacing">
+          <number>12</number>
+         </property>
+         <property name="verticalSpacing">
+          <number>10</number>
+         </property>
+         <item row="3" column="1">
+          <widget class="QLabel" name="label_5">
+           <property name="text">
+            <string>Tổng số</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLineEdit" name="txtBookId">
+           <property name="placeholderText">
+            <string>Nhập mã sách</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="label_2">
+           <property name="text">
+            <string>Tên sách</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLabel" name="label_6">
+           <property name="text">
+            <string>Số lượng còn</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="label_4">
+           <property name="text">
+            <string>Thể loại</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QLineEdit" name="txtQuantity">
+           <property name="placeholderText">
+            <string>Nhập tổng số</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLineEdit" name="txtTitle">
+           <property name="placeholderText">
+            <string>Nhập tên sách</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLineEdit" name="txtCategory">
+           <property name="placeholderText">
+            <string>Nhập thể loại</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLineEdit" name="txtAvailable">
+           <property name="placeholderText">
+            <string>Nhập số lượng còn</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLineEdit" name="txtAuthor">
+           <property name="placeholderText">
+            <string>Nhập tên tác giả</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="label_3">
+           <property name="text">
+            <string>Tác giả</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QLabel" name="label">
+           <property name="text">
+            <string>Mã sách</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="formActionsLayout">
+         <item>
+          <widget class="QPushButton" name="btnAdd">
+           <property name="text">
+            <string>Thêm sách</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnClear">
+           <property name="text">
+            <string>Xóa trắng</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="formActionsSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnReload">
+           <property name="text">
+            <string>Mở file</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnSave">
+           <property name="text">
+            <string>Lưu file</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnBorrowManagement">
+           <property name="text">
+            <string>Mượn / trả sách</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnReaderManagement">
+           <property name="text">
+            <string>Quản lý độc giả</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="listGroupBox">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>1</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="title">
+       <string>Danh sách sách</string>
+      </property>
+      <layout class="QVBoxLayout" name="listLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="searchLayout">
+         <item>
+          <widget class="QLabel" name="lblSearch">
+           <property name="text">
+            <string>Tìm kiếm</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="txtSearch">
+           <property name="minimumSize">
+            <size>
+             <width>220</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>Nhập mã hoặc tên sách</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnSearch">
+           <property name="text">
+            <string>Tìm</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnShowAll">
+           <property name="text">
+            <string>Hiện tất cả</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="searchSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>30</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblSort">
+           <property name="text">
+            <string>Sắp xếp</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="comboSortColumn">
+           <property name="minimumSize">
+            <size>
+             <width>130</width>
+             <height>42</height>
+            </size>
+           </property>
+           <item>
+            <property name="text">
+             <string>Mã sách</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tên sách</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tác giả</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Thể loại</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tổng số</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Còn lại</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnSort">
+           <property name="text">
+            <string>Tăng dần</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnEdit">
+           <property name="text">
+            <string>Sửa</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnDelete">
+           <property name="text">
+            <string>Xóa</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tableBooks">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>1</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+         </property>
+         <property name="columnCount">
+          <number>6</number>
+         </property>
+         <column/>
+         <column/>
+         <column/>
+         <column/>
+         <column/>
+         <column/>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

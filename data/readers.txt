@@ -1,12 +1,20 @@
-R001|Nguyen Minh Anh|12-03-2005|12 Le Loi, Da Nang|0905123001
-R002|Tran Quoc Bao|25-07-2004|45 Nguyen Van Linh, Da Nang|0905123002
-R003|Le Thu Ha|08-11-2005|18 Tran Phu, Da Nang|0905123003
-R004|Pham Gia Huy|30-01-2006|72 Dien Bien Phu, Da Nang|0905123004
-R005|Vo Ngoc Lan|16-09-2004|21 Nguyen Tri Phuong, Da Nang|0905123005
-R006|Dang Tuan Kiet|05-05-2005|9 Hoang Dieu, Da Nang|0905123006
-R007|Bui Phuong Linh|19-12-2005|33 Hai Phong, Da Nang|0905123007
-R008|Hoang Duc Minh|02-06-2004|64 Ong Ich Khiem, Da Nang|0905123008
-R009|Do Khanh Vy|14-04-2006|27 Nguyen Chi Thanh, Da Nang|0905123009
-R010|Nguyen Thanh Tung|23-08-2005|51 Ton Duc Thang, Da Nang|0905123010
-R011|Truong My Duyen|11-02-2004|6 Phan Chau Trinh, Da Nang|0905123011
-R012|Phan Hoang Nam|29-10-2005|80 Le Duan, Da Nang|0905123012
+R001|Nguyễn Minh Anh|12-03-2005|12 Lê Lợi, Đà Nẵng|0905123001
+R002|Trần Quốc Bảo|25-07-2004|45 Nguyễn Văn Linh, Đà Nẵng|0905123002
+R003|Lê Thu Hà|08-11-2005|18 Trần Phú, Đà Nẵng|0905123003
+R004|Phạm Gia Huy|30-01-2006|72 Điện Biên Phủ, Đà Nẵng|0905123004
+R005|Võ Ngọc Lan|16-09-2004|21 Nguyễn Tri Phương, Đà Nẵng|0905123005
+R006|Đặng Tuấn Kiệt|05-05-2005|9 Hoàng Diệu, Đà Nẵng|0905123006
+R007|Bùi Phương Linh|19-12-2005|33 Hải Phòng, Đà Nẵng|0905123007
+R008|Hoàng Đức Minh|02-06-2004|64 Ông Ích Khiêm, Đà Nẵng|0905123008
+R009|Đỗ Khánh Vy|14-04-2006|27 Nguyễn Chí Thanh, Đà Nẵng|0905123009
+R010|Nguyễn Thanh Tùng|23-08-2005|51 Tôn Đức Thắng, Đà Nẵng|0905123010
+R011|Trương Mỹ Duyên|11-02-2004|6 Phan Châu Trinh, Đà Nẵng|0905123011
+R012|Phan Hoàng Nam|29-10-2005|80 Lê Duẩn, Đà Nẵng|0905123012
+R013|Nguyễn Thảo Vy|17-06-2005|15 Nguyễn Du, Đà Nẵng|0905123013
+R014|Trần Minh Khang|09-09-2004|28 Hàm Nghi, Đà Nẵng|0905123014
+R015|Lê Hoàng Yến|21-01-2006|37 Nguyễn Hữu Thọ, Đà Nẵng|0905123015
+R016|Phạm Nhật Quang|03-12-2005|52 Ông Ích Đường, Đà Nẵng|0905123016
+R017|Võ Bảo Trân|14-07-2004|19 Lý Thường Kiệt, Đà Nẵng|0905123017
+R018|Đặng Quốc Việt|26-02-2006|41 Nguyễn Công Trứ, Đà Nẵng|0905123018
+R019|Bùi Khánh Ngọc|08-05-2005|63 Phan Đăng Lưu, Đà Nẵng|0905123019
+R020|Hoàng Anh Tuấn|30-10-2004|7 Nguyễn Văn Thoại, Đà Nẵng|0905123020

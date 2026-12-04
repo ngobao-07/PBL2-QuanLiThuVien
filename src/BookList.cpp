@@ -1,436 +1,239 @@
 #include "../include/BookList.h"
-#include <iostream>
 #include <fstream>
-#include <sstream>
 #include <vector>
+#include "../include/DelimitedFileUtils.h"
+#include "../include/IdentifierUtils.h"
 
 using namespace std;
 
-namespace {
-    vector<string> splitString(const string& line, char delimiter)
-    {
-        vector<string> parts;
-        string item;
-        istringstream stream(line);
-
-        while (getline(stream, item, delimiter))
-        {
-            parts.push_back(item);
+namespace{
+    bool bookComesAfter(const Book& left, const Book& right, int column){
+        if(column == 4){
+            return left.getQuantity() > right.getQuantity();
+        }
+        if(column == 5){
+            return left.getAvailableQuantity() > right.getAvailableQuantity();
         }
 
-        return parts;
+        const string leftValue = column == 0 ? left.getBookID() :
+            column == 1 ? left.getTitle() :
+            column == 2 ? left.getAuthor() : left.getCategory();
+        const string rightValue = column == 0 ? right.getBookID() :
+            column == 1 ? right.getTitle() :
+            column == 2 ? right.getAuthor() : right.getCategory();
+        return normalizeIdentifier(leftValue) > normalizeIdentifier(rightValue);
     }
 }
 
-BookList::BookList()
-{
-    head = NULL;
-    tail = NULL;
+vector<Book> BookList::records() const{
+    vector<Book> result;
+    for(const BookNode* current = head; current != nullptr; current = current->next){
+        result.push_back(current->data);
+    }
+    return result;
 }
 
-bool BookList::empty()
-{
-    return head == NULL;
-}
-
-BookNode* BookList::makeNode(Book x)
-{
-    BookNode* newNode = new BookNode;
-
-    newNode->data = x;
-    newNode->next = NULL;
-
-    return newNode;
-}
-
-void BookList::display()
-{
-    if (empty())
-    {
-        cout << "Danh sach rong!" << endl;
-        return;
-    }
-
-    BookNode* p = head;
-
-    while (p != NULL)
-    {
-        p->data.output();
-        cout << "------------------------" << endl;
-        p = p->next;
-    }
-}
-
-void BookList::addFirst()
-{
-    Book x;
-    x.input();
-
-    BookNode* newNode = makeNode(x);
-
-    if (empty())
-    {
-        head = newNode;
-        tail = newNode;
-    }
-    else
-    {
-        newNode->next = head;
-        head = newNode;
-    }
-}
-
-void BookList::addLast()
-{
-    Book x;
-    x.input();
-
-    BookNode* newNode = makeNode(x);
-
-    if (empty())
-    {
-        head = newNode;
-        tail = newNode;
-    }
-    else
-    {
-        tail->next = newNode;
-        tail = newNode;
-    }
-}
-
-void BookList::addAtPosition(int k)
-{
-    if (k < 0)
-    {
-        cout << "Vi tri khong hop le!" << endl;
-        return;
-    }
-
-    if (k == 0)
-    {
-        addFirst();
-        return;
-    }
-
-    BookNode* p = head;
-    int i = 0;
-
-    while (p != NULL && i < k - 1)
-    {
-        p = p->next;
-        i++;
-    }
-
-    if (p == NULL)
-    {
-        cout << "Vi tri khong hop le!" << endl;
-        return;
-    }
-
-    Book x;
-    x.input();
-
-    BookNode* newNode = makeNode(x);
-
-    newNode->next = p->next;
-    p->next = newNode;
-
-    if (newNode->next == NULL)
-    {
-        tail = newNode;
-    }
-}
-
-void BookList::removeFirst()
-{
-    if (empty())
-    {
-        cout << "Danh sach rong!" << endl;
-        return;
-    }
-
-    BookNode* p = head;
-    head = head->next;
-
-    delete p;
-
-    if (head == NULL)
-    {
-        tail = NULL;
-    }
-}
-
-void BookList::removeLast()
-{
-    if (empty())
-    {
-        cout << "Danh sach rong!" << endl;
-        return;
-    }
-
-    if (head == tail)
-    {
-        delete head;
-        head = NULL;
-        tail = NULL;
-        return;
-    }
-
-    BookNode* p = head;
-
-    while (p->next != tail)
-    {
-        p = p->next;
-    }
-
-    delete tail;
-
-    tail = p;
-    tail->next = NULL;
-}
-
-void BookList::removeAtPosition(int k)
-{
-    if (empty())
-    {
-        cout << "Danh sach rong!" << endl;
-        return;
-    }
-
-    if (k < 0)
-    {
-        cout << "Vi tri khong hop le!" << endl;
-        return;
-    }
-
-    if (k == 0)
-    {
-        removeFirst();
-        return;
-    }
-
-    BookNode* p = head;
-    int i = 0;
-
-    while (p != NULL && i < k - 1)
-    {
-        p = p->next;
-        i++;
-    }
-
-    if (p == NULL || p->next == NULL)
-    {
-        cout << "Vi tri khong hop le!" << endl;
-        return;
-    }
-
-    BookNode* q = p->next;
-
-    p->next = q->next;
-
-    if (q == tail)
-    {
-        tail = p;
-    }
-
-    delete q;
-}
-
-void BookList::updateBook()
-{
-    string id;
-
-    cout << "Nhap ma sach can sua: ";
-    cin >> id;
-
-    BookNode* p = head;
-
-    while (p != NULL)
-    {
-        if (p->data.getBookID() == id)
-        {
-            cout << "Nhap thong tin moi cho sach:" << endl;
-            p->data.input();
-
-            cout << "Sua sach thanh cong!" << endl;
-            return;
+Book* BookList::findById(const string& id){
+    const string normalizedId = normalizeIdentifier(id);
+    for(BookNode* current = head; current != nullptr; current = current->next){
+        if(normalizeIdentifier(current->data.getBookID()) == normalizedId){
+            return &current->data;
         }
-
-        p = p->next;
     }
-
-    cout << "Khong tim thay sach!" << endl;
+    return nullptr;
 }
 
-void BookList::searchByID()
-{
-    string id;
-
-    cout << "Nhap ma sach can tim: ";
-    cin >> id;
-
-    BookNode* p = head;
-
-    while (p != NULL)
-    {
-        if (p->data.getBookID() == id)
-        {
-            cout << "Tim thay sach:" << endl;
-            p->data.output();
-            return;
+const Book* BookList::findById(const string& id) const{
+    const string normalizedId = normalizeIdentifier(id);
+    for(const BookNode* current = head; current != nullptr; current = current->next){
+        if(normalizeIdentifier(current->data.getBookID()) == normalizedId){
+            return &current->data;
         }
-
-        p = p->next;
     }
-
-    cout << "Khong tim thay sach!" << endl;
+    return nullptr;
 }
 
-void BookList::searchByTitle()
-{
-    string title;
+bool BookList::addRecord(const Book& book, string& error){
+    error.clear();
+    if(book.getBookID().empty() || book.getTitle().empty() ||
+       book.getAuthor().empty() || book.getCategory().empty()){
+        error = "Vui lòng nhập đầy đủ thông tin sách.";
+        return false;
+    }
+    if(book.getQuantity() < 0 || book.getAvailableQuantity() < 0 ||
+       book.getAvailableQuantity() > book.getQuantity()){
+        error = "Số lượng sách không hợp lệ.";
+        return false;
+    }
+    if(findById(book.getBookID()) != nullptr){
+        error = "Mã sách đã tồn tại.";
+        return false;
+    }
 
-    cin.ignore();
+    insertLast(book);
+    return true;
+}
 
-    cout << "Nhap ten sach can tim: ";
-    getline(cin, title);
-
-    BookNode* p = head;
-
-    while (p != NULL)
-    {
-        if (p->data.getTitle() == title)
-        {
-            p->data.output();
-            cout << "------------------------" << endl;
-            return;
+bool BookList::updateRecord(const string& id, const Book& book, string& error){
+    error.clear();
+    Book* existing = findById(id);
+    if(existing == nullptr){
+        error = "Không tìm thấy sách cần cập nhật.";
+        return false;
+    }
+    if(book.getBookID().empty() || book.getTitle().empty() ||
+       book.getAuthor().empty() || book.getCategory().empty()){
+        error = "Vui lòng nhập đầy đủ thông tin sách.";
+        return false;
+    }
+    if(book.getQuantity() < 0 || book.getAvailableQuantity() < 0 ||
+       book.getAvailableQuantity() > book.getQuantity()){
+        error = "Số lượng sách không hợp lệ.";
+        return false;
+    }
+    for(BookNode* current = head; current != nullptr; current = current->next){
+        if(&current->data != existing &&
+           normalizeIdentifier(current->data.getBookID()) == normalizeIdentifier(book.getBookID())){
+            error = "Mã sách đã tồn tại.";
+            return false;
         }
-
-        p = p->next;
     }
 
-    cout << "Khong tim thay sach!" << endl;
+    *existing = book;
+    return true;
 }
 
-void BookList::seachByAuthor()
-{
-    string author;
-
-    cin.ignore();
-
-    cout << "Nhap ten tac gia can tim: ";
-    getline(cin, author);
-
-    BookNode* p = head;
-
-    while (p != NULL)
-    {
-        if (p->data.getAuthor() == author)
-        {
-            p->data.output();
-            cout << "------------------------" << endl;
+bool BookList::removeRecordById(const string& id){
+    const string normalizedId = normalizeIdentifier(id);
+    BookNode* previous = nullptr;
+    BookNode* current = head;
+    while(current != nullptr &&
+          normalizeIdentifier(current->data.getBookID()) != normalizedId){
+        previous = current;
+        current = current->next;
+    }
+    if(current == nullptr){
+        return false;
+    }
+    if(previous == nullptr){
+        eraseFirst();
+    }else{
+        previous->next = current->next;
+        if(current == tail){
+            tail = previous;
         }
-
-        p = p->next;
+        delete current;
     }
+    return true;
 }
 
-void BookList::sortBooks()
-{
-    if (empty() || head == tail)
-    {
+void BookList::sortByColumn(int column){
+    if(column < 0 || column >= 6){
         return;
     }
 
-    for (BookNode* i = head; i != NULL; i = i->next)
-    {
-        for (BookNode* j = i->next; j != NULL; j = j->next)
-        {
-            if (i->data.getBookID() > j->data.getBookID())
-            {
-                Book temp = i->data;
-                i->data = j->data;
-                j->data = temp;
+    bool swapped = true;
+    while(swapped){
+        swapped = false;
+        for(BookNode* current = head; current != nullptr && current->next != nullptr; current = current->next){
+            if(bookComesAfter(current->data, current->next->data, column)){
+                Book temporary = current->data;
+                current->data = current->next->data;
+                current->next->data = temporary;
+                swapped = true;
             }
         }
     }
-
-    cout << "Sap xep thanh cong!" << endl;
 }
 
-void BookList::saveToFile(const string& filePath)
-{
+bool BookList::saveToFile(const string& filePath, string& error) const{
+    error.clear();
     ofstream out(filePath.c_str());
-    if (!out)
-    {
-        cout << "Khong the mo file de luu danh sach sach!" << endl;
-        return;
+    if(!out){
+        error = "Khong the mo file de luu danh sach sach!";
+        return false;
     }
 
-    BookNode* p = head;
-    while (p != NULL)
-    {
+    const BookNode* p = head;
+    while(p != NULL){
         out << p->data.getBookID() << "|"
             << p->data.getTitle() << "|"
             << p->data.getAuthor() << "|"
             << p->data.getCategory() << "|"
             << p->data.getQuantity() << "|"
-            << p->data.getAvailableQuantity() << endl;
+            << p->data.getAvailableQuantity() << '\n';
         p = p->next;
     }
 
-    cout << "Da luu danh sach sach vao file!" << endl;
+    out.flush();
+    if(!out){
+        error = "Loi khi ghi danh sach sach vao file!";
+        return false;
+    }
+    return true;
 }
 
-void BookList::loadFromFile(const string& filePath)
-{
+bool BookList::loadFromFile(const string& filePath, string& error){
+    error.clear();
     ifstream in(filePath.c_str());
-    if (!in)
-    {
-        cout << "Khong tim thay file sach!" << endl;
-        return;
+    if(!in){
+        error = "Khong tim thay file sach!";
+        return false;
     }
 
-    while (!empty())
-    {
-        removeFirst();
-    }
-
+    vector<Book> loadedBooks;
+    vector<string> bookIDs;
     string line;
-    while (getline(in, line))
-    {
-        if (line.empty())
-        {
+    int lineNumber = 0;
+    while(getline(in, line)){
+        ++lineNumber;
+        if(line.empty()){
             continue;
         }
 
-        vector<string> parts = splitString(line, '|');
-        if (parts.size() != 6)
-        {
-            continue;
+        vector<string> parts = splitDelimitedLine(line, '|');
+        int quantity = 0;
+        int availableQuantity = 0;
+        bool duplicateId = false;
+        if(parts.size() == 6 && !parts[0].empty()){
+            const string normalizedId = normalizeIdentifier(parts[0]);
+            for(const string& bookId : bookIDs){
+                if(bookId == normalizedId){
+                    duplicateId = true;
+                    break;
+                }
+            }
         }
+        if(parts.size() != 6 ||
+           parts[0].empty() || parts[1].empty() || parts[2].empty() || parts[3].empty() ||
+           !parseInteger(parts[4], quantity) || !parseInteger(parts[5], availableQuantity) ||
+           quantity < 0 || availableQuantity < 0 || availableQuantity > quantity || duplicateId){
+            error = "Du lieu sach khong hop le tai dong " + to_string(lineNumber)
+                + "; danh sach cu duoc giu nguyen.";
+            return false;
+        }
+        bookIDs.push_back(normalizeIdentifier(parts[0]));
 
         Book book;
         book.setBookID(parts[0]);
         book.setTitle(parts[1]);
         book.setAuthor(parts[2]);
         book.setCategory(parts[3]);
-        book.setQuantity(stoi(parts[4]));
-        book.setAvailableQuantity(stoi(parts[5]));
+        book.setQuantity(quantity);
+        book.setAvailableQuantity(availableQuantity);
 
-        BookNode* newNode = makeNode(book);
-        if (empty())
-        {
-            head = newNode;
-            tail = newNode;
-        }
-        else
-        {
-            tail->next = newNode;
-            tail = newNode;
-        }
+        loadedBooks.push_back(book);
     }
 
-    cout << "Da tai danh sach sach tu file!" << endl;
+    if(in.bad()){
+        error = "Loi khi doc file sach; danh sach cu duoc giu nguyen.";
+        return false;
+    }
+
+    clear();
+    for(const Book& book : loadedBooks){
+        insertLast(book);
+    }
+
+    return true;
 }
