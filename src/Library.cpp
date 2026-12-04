@@ -1,211 +1,146 @@
-#include <iostream>
-#include <limits>
 #include "../include/Library.h"
+#include "../include/DateUtils.h"
+#include "../include/IdentifierUtils.h"
 
 using namespace std;
 
-static int readIntChoice(const char* message)
-{
-    int value;
-    while (true)
-    {
-        cout << message;
-        if (cin >> value)
-        {
-            return value;
-        }
-
-        cout << "Lua chon khong hop le! Vui long nhap so." << endl;
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
+BookList& Library::books(){
+    return bookList;
 }
 
-void Library::menu(){
-    while (true)
-    {
-        cout << "\n===== QUAN LY THU VIEN =====" << endl;
-        cout << "1. Quan ly sach" << endl;
-        cout << "2. Quan ly doc gia" << endl;
-        cout << "3. Quan ly muon tra" << endl;
-        cout << "4. Thoat" << endl;
+const BookList& Library::books() const{
+    return bookList;
+}
 
-        int choice = readIntChoice("Chon chuc nang: ");
+ReaderList& Library::readers(){
+    return readerList;
+}
 
-        if (choice == 4)
-        {
-            cout << "Tam biet!" << endl;
-            break;
-        }
+const ReaderList& Library::readers() const{
+    return readerList;
+}
 
-        switch (choice)
-        {
-            case 1:
-            {
-                int sub;
-                do
-                {
-                    cout << "\n--- QUAN LY SACH ---" << endl;
-                    cout << "1. Them sach vao dau danh sach" << endl;
-                    cout << "2. Them sach vao cuoi danh sach" << endl;
-                    cout << "3. Them sach tai vi tri" << endl;
-                    cout << "4. Hien thi danh sach" << endl;
-                    cout << "5. Tim sach theo ma" << endl;
-                    cout << "6. Tim sach theo ten" << endl;
-                    cout << "7. Sua sach" << endl;
-                    cout << "8. Sap xep sach" << endl;
-                    cout << "9. Luu danh sach vao file" << endl;
-                    cout << "10. Tai danh sach tu file" << endl;
-                    cout << "0. Quay lai" << endl;
-                    sub = readIntChoice("Chon: ");
+BorrowList& Library::borrows(){
+    return borrowList;
+}
 
-                    switch (sub)
-                    {
-                        case 1:
-                            books.addFirst();
-                            break;
-                        case 2:
-                            books.addLast();
-                            break;
-                        case 3:
-                        {
-                            int position = readIntChoice("Nhap vi tri chen (bat dau tu 0): ");
-                            books.addAtPosition(position);
-                            break;
-                        }
-                        case 4:
-                            books.display();
-                            break;
-                        case 5:
-                            books.searchByID();
-                            break;
-                        case 6:
-                            books.searchByTitle();
-                            break;
-                        case 7:
-                            books.updateBook();
-                            break;
-                        case 8:
-                            books.sortBooks();
-                            break;
-                        case 9:
-                            books.saveToFile("data/books.txt");
-                            break;
-                        case 10:
-                            books.loadFromFile("data/books.txt");
-                            break;
-                        case 0:
-                            break;
-                        default:
-                            cout << "Lua chon khong hop le!" << endl;
-                    }
-                } while (sub != 0);
-                break;
-            }
-            case 2:
-            {
-                int sub;
-                do
-                {
-                    cout << "\n--- QUAN LY DOC GIA ---" << endl;
-                    cout << "1. Them doc gia" << endl;
-                    cout << "2. Hien thi danh sach" << endl;
-                    cout << "3. Tim doc gia theo ma" << endl;
-                    cout << "4. Tim doc gia theo ten" << endl;
-                    cout << "5. Sap xep doc gia" << endl;
-                    cout << "6. Luu danh sach vao file" << endl;
-                    cout << "7. Tai danh sach tu file" << endl;
-                    cout << "0. Quay lai" << endl;
-                    sub = readIntChoice("Chon: ");
+const BorrowList& Library::borrows() const{
+    return borrowList;
+}
 
-                    switch (sub)
-                    {
-                        case 1:
-                            readers.addFirst();
-                            break;
-                        case 2:
-                            readers.display();
-                            break;
-                        case 3:
-                            readers.searchById();
-                            break;
-                        case 4:
-                            readers.searchByName();
-                            break;
-                        case 5:
-                            readers.sort();
-                            break;
-                        case 6:
-                            readers.saveToFile("data/readers.txt");
-                            break;
-                        case 7:
-                            readers.loadFromFile("data/readers.txt");
-                            break;
-                        case 0:
-                            break;
-                        default:
-                            cout << "Lua chon khong hop le!" << endl;
-                    }
-                } while (sub != 0);
-                break;
-            }
-            case 3:
-            {
-                int sub;
-                do
-                {
-                    cout << "\n--- QUAN LY MUON TRA ---" << endl;
-                    cout << "1. Lap phieu muon" << endl;
-                    cout << "2. Hien thi danh sach phieu" << endl;
-                    cout << "3. Tim phieu theo ma" << endl;
-                    cout << "4. Tim theo ma doc gia" << endl;
-                    cout << "5. Tim theo ma sach" << endl;
-                    cout << "6. Tra sach" << endl;
-                    cout << "7. Xoa phieu muon" << endl;
-                    cout << "8. Luu danh sach vao file" << endl;
-                    cout << "9. Tai danh sach tu file" << endl;
-                    cout << "0. Quay lai" << endl;
-                    sub = readIntChoice("Chon: ");
-
-                    switch (sub)
-                    {
-                        case 1:
-                            borrows.addFirst();
-                            break;
-                        case 2:
-                            borrows.display();
-                            break;
-                        case 3:
-                            borrows.searchById();
-                            break;
-                        case 4:
-                            borrows.searchByReaderId();
-                            break;
-                        case 5:
-                            borrows.searchByBookId();
-                            break;
-                        case 6:
-                            borrows.returnBook();
-                            break;
-                        case 7:
-                            borrows.removeById();
-                            break;
-                        case 8:
-                            borrows.saveToFile("data/borrow_slips.txt");
-                            break;
-                        case 9:
-                            borrows.loadFromFile("data/borrow_slips.txt");
-                            break;
-                        case 0:
-                            break;
-                        default:
-                            cout << "Lua chon khong hop le!" << endl;
-                    }
-                } while (sub != 0);
-                break;
-            }
-            default:
-                cout << "Lua chon khong hop le!" << endl;
+bool Library::removeBook(const string& id, string& error){
+    error.clear();
+    if(bookList.findById(id) == nullptr){
+        error = "Khong tim thay sach.";
+        return false;
+    }
+    for(const BorrowSlip& slip : borrowList.records()){
+        if(normalizeIdentifier(slip.getBookID()) == normalizeIdentifier(id)){
+            error = "Khong the xoa sach da co trong phieu muon.";
+            return false;
         }
     }
+    return bookList.removeRecordById(id);
+}
+
+bool Library::removeReader(const string& id, string& error){
+    error.clear();
+    if(readerList.findById(id) == nullptr){
+        error = "Khong tim thay doc gia.";
+        return false;
+    }
+    for(const BorrowSlip& slip : borrowList.records()){
+        if(normalizeIdentifier(slip.getReaderID()) == normalizeIdentifier(id)){
+            error = "Khong the xoa doc gia da co trong phieu muon.";
+            return false;
+        }
+    }
+    return readerList.removeRecordById(id);
+}
+
+bool Library::createBorrow(const BorrowSlip& slip, string& error){
+    error.clear();
+    if(slip.getStatus() != "Dang Muon" || !slip.getReturnDate().empty()){
+        error = "Phieu muon moi phai co trang thai Dang Muon.";
+        return false;
+    }
+    if(readerList.findById(slip.getReaderID()) == nullptr){
+        error = "Khong tim thay doc gia.";
+        return false;
+    }
+    Book* book = bookList.findById(slip.getBookID());
+    if(book == nullptr){
+        error = "Khong tim thay sach.";
+        return false;
+    }
+    if(book->getAvailableQuantity() <= 0){
+        error = "Sach hien khong con ban de muon.";
+        return false;
+    }
+    if(!borrowList.addRecord(slip, error)){
+        return false;
+    }
+    book->setAvailableQuantity(book->getAvailableQuantity() - 1);
+    return true;
+}
+
+bool Library::returnBorrow(const string& slipId, const string& returnDate, string& error){
+    error.clear();
+    BorrowSlip* slip = borrowList.findById(slipId);
+    if(slip == nullptr){
+        error = "Khong tim thay phieu muon.";
+        return false;
+    }
+    if(slip->getStatus() == "Da Tra"){
+        error = "Phieu muon nay da duoc tra truoc do.";
+        return false;
+    }
+    if(!isValidDate(returnDate) || isDateBefore(returnDate, slip->getBorrowDate())){
+        error = "Ngay tra khong hop le hoac som hon ngay muon.";
+        return false;
+    }
+    Book* book = bookList.findById(slip->getBookID());
+    if(book == nullptr){
+        error = "Khong tim thay sach trong danh sach.";
+        return false;
+    }
+    if(book->getAvailableQuantity() >= book->getQuantity()){
+        error = "So luong sach hien tai da day; khong the cap nhat ton kho.";
+        return false;
+    }
+
+    slip->setReturnDate(returnDate);
+    slip->setStatus("Da Tra");
+    book->setAvailableQuantity(book->getAvailableQuantity() + 1);
+    return true;
+}
+
+bool Library::removeBorrow(const string& slipId, string& error){
+    error.clear();
+    BorrowSlip* slip = borrowList.findById(slipId);
+    if(slip == nullptr){
+        error = "Khong tim thay phieu muon.";
+        return false;
+    }
+    Book* book = nullptr;
+    if(slip->getStatus() != "Da Tra"){
+        book = bookList.findById(slip->getBookID());
+        if(book == nullptr){
+            error = "Khong tim thay sach trong danh sach.";
+            return false;
+        }
+        if(book->getAvailableQuantity() >= book->getQuantity()){
+            error = "So luong sach hien tai da day; khong the cap nhat ton kho.";
+            return false;
+        }
+    }
+
+    if(!borrowList.removeRecordById(slipId)){
+        error = "Khong the xoa phieu muon.";
+        return false;
+    }
+    if(book != nullptr){
+        book->setAvailableQuantity(book->getAvailableQuantity() + 1);
+    }
+    return true;
 }

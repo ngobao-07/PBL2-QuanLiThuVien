@@ -1,33 +1,22 @@
 #pragma once
 #include <string>
+#include <vector>
 #include "Book.h"
+#include "LinkedList.h"
 using namespace std;
 
-struct BookNode{
-    Book data;
-    BookNode *next;
-};
+using BookNode = LinkedListNode<Book>;
 
-class BookList{
-    private:
-       BookNode *head;
-       BookNode *tail;
+class BookList : public LinkedList<Book>{
     public:
-       BookList();
-       bool empty();
-       BookNode* makeNode(Book);
-       void display();
-       void addFirst();
-       void addLast();
-       void addAtPosition(int);
-       void removeFirst();
-       void removeLast();
-       void removeAtPosition(int);
-       void updateBook();
-       void searchByID();
-       void searchByTitle();
-       void seachByAuthor();
-       void sortBooks();
-       void saveToFile(const string& filePath);
-       void loadFromFile(const string& filePath);
+       vector<Book> records() const;
+       Book* findById(const string& id);
+       const Book* findById(const string& id) const;
+       bool addRecord(const Book& book, string& error);
+       bool updateRecord(const string& id, const Book& book, string& error);
+       bool removeRecordById(const string& id);
+       bool loadFromFile(const string& filePath, string& error);
+       bool saveToFile(const string& filePath, string& error) const;
+       void sortByColumn(int column);
+
 };

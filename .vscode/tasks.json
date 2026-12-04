@@ -2,14 +2,13 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build Project",
+            "label": "Build Qt GUI",
             "type": "shell",
-            "command": "g++",
+            "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\mingw32-make.exe",
             "args": [
-                "src/*.cpp",
-                "-Iinclude",
-                "-o",
-                "app.exe"
+                "-C",
+                "libraryGUI\\build\\QtCreator_Debug_2",
+                "-j4"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -19,7 +18,7 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Build the whole C++ project (all files in src/)."
+            "detail": "Build the Qt GUI and shared C++ core."
         }
     ]
 }
