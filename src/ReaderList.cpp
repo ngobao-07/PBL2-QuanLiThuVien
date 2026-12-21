@@ -8,6 +8,18 @@
 using namespace std;
 
 namespace{
+    bool isValidPhoneNumber(const string& phoneNumber){
+        if(phoneNumber.size() != 10 || phoneNumber[0] != '0'){
+            return false;
+        }
+        for(char digit : phoneNumber){
+            if(digit < '0' || digit > '9'){
+                return false;
+            }
+        }
+        return true;
+    }
+
     bool readerComesAfter(const Reader& left, const Reader& right, int column){
         const string leftValue = column == 0 ? left.getId() :
             column == 1 ? left.getName() :
@@ -72,6 +84,10 @@ bool ReaderList::addRecord(const Reader& reader, string& error){
         error = "Ngày sinh không hợp lệ; định dạng phải là dd-MM-yyyy và ngày phải tồn tại.";
         return false;
     }
+    if(isDateAfterToday(reader.getBirth())){
+        error = "Ngày sinh không được sau ngày hiện tại.";
+        return false;
+    }
     if(isWhitespaceOnly(reader.getAddress())){
         error = "Địa chỉ không được để trống.";
         return false;
@@ -98,6 +114,10 @@ bool ReaderList::addRecord(const Reader& reader, string& error){
     }
     if(reader.getPhoneNumber().find('|') != string::npos){
         error = "Số điện thoại không được chứa ký tự '|'.";
+        return false;
+    }
+    if(!isValidPhoneNumber(reader.getPhoneNumber())){
+        error = "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0.";
         return false;
     }
     if(findById(reader.getId()) != nullptr){
@@ -131,6 +151,10 @@ bool ReaderList::updateRecord(const string& id, const Reader& reader, string& er
         error = "Ngày sinh không hợp lệ; định dạng phải là dd-MM-yyyy và ngày phải tồn tại.";
         return false;
     }
+    if(isDateAfterToday(reader.getBirth())){
+        error = "Ngày sinh không được sau ngày hiện tại.";
+        return false;
+    }
     if(isWhitespaceOnly(reader.getAddress())){
         error = "Địa chỉ không được để trống.";
         return false;
@@ -157,6 +181,10 @@ bool ReaderList::updateRecord(const string& id, const Reader& reader, string& er
     }
     if(reader.getPhoneNumber().find('|') != string::npos){
         error = "Số điện thoại không được chứa ký tự '|'.";
+        return false;
+    }
+    if(!isValidPhoneNumber(reader.getPhoneNumber())){
+        error = "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0.";
         return false;
     }
     if(normalizeIdentifier(existing->getId()) != normalizeIdentifier(reader.getId())){
@@ -292,10 +320,14 @@ bool ReaderList::loadFromFile(const string& filePath, string& error){
             reason = "Ngày sinh không được để trống";
         }else if(!isValidDate(parts[2])){
             reason = "Ngày sinh không hợp lệ; định dạng phải là dd-MM-yyyy và ngày phải tồn tại";
+        }else if(isDateAfterToday(parts[2])){
+            reason = "Ngày sinh không được sau ngày hiện tại";
         }else if(parts[3].empty()){
             reason = "Địa chỉ không được để trống";
         }else if(parts[4].empty()){
             reason = "Số điện thoại không được để trống";
+        }else if(!isValidPhoneNumber(parts[4])){
+            reason = "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0";
         }else if(duplicateId){
             reason = "Mã độc giả bị trùng";
         }

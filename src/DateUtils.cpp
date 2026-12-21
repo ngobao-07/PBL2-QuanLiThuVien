@@ -1,6 +1,7 @@
 #include "../include/DateUtils.h"
 
 #include <cstddef>
+#include <ctime>
 
 using namespace std;
 
@@ -56,4 +57,35 @@ bool isDateBefore(const string& first, const string& second){
     const string firstKey = first.substr(6, 4) + first.substr(3, 2) + first.substr(0, 2);
     const string secondKey = second.substr(6, 4) + second.substr(3, 2) + second.substr(0, 2);
     return firstKey < secondKey;
+}
+
+bool isDateAfterToday(const string& date){
+    if(!isValidDate(date)){
+        return false;
+    }
+
+    const time_t currentTime = time(nullptr);
+    if(currentTime == static_cast<time_t>(-1)){
+        return true;
+    }
+    const tm* currentDate = localtime(&currentTime);
+    if(currentDate == nullptr){
+        return true;
+    }
+
+    const int day = (date[0] - '0') * 10 + (date[1] - '0');
+    const int month = (date[3] - '0') * 10 + (date[4] - '0');
+    const int year = (date[6] - '0') * 1000 + (date[7] - '0') * 100 +
+        (date[8] - '0') * 10 + (date[9] - '0');
+    const int currentYear = currentDate->tm_year + 1900;
+    const int currentMonth = currentDate->tm_mon + 1;
+    const int currentDay = currentDate->tm_mday;
+
+    if(year != currentYear){
+        return year > currentYear;
+    }
+    if(month != currentMonth){
+        return month > currentMonth;
+    }
+    return day > currentDay;
 }
