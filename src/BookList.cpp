@@ -91,12 +91,20 @@ bool BookList::addRecord(const Book& book, string& error){
         error = "Tổng số lượng sách không được là số âm.";
         return false;
     }
+    if(book.getQuantity() == 0){
+        error = "Tổng số lượng sách phải lớn hơn 0 khi thêm mới.";
+        return false;
+    }
     if(book.getAvailableQuantity() < 0){
         error = "Số lượng sách còn lại không được là số âm.";
         return false;
     }
     if(book.getAvailableQuantity() > book.getQuantity()){
         error = "Số lượng sách còn lại không được lớn hơn tổng số lượng.";
+        return false;
+    }
+    if(book.getAvailableQuantity() != book.getQuantity()){
+        error = "Số lượng còn lại phải bằng tổng số lượng khi thêm sách mới.";
         return false;
     }
     if(findById(book.getBookID()) != nullptr){
