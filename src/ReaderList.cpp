@@ -56,13 +56,52 @@ const Reader* ReaderList::findById(const string& id) const{
 
 bool ReaderList::addRecord(const Reader& reader, string& error){
     error.clear();
-    if(reader.getId().empty() || reader.getName().empty() || reader.getAddress().empty() ||
-       reader.getPhoneNumber().empty() || !isValidDate(reader.getBirth())){
-        error = "Thong tin doc gia khong hop le.";
+    if(isWhitespaceOnly(reader.getId())){
+        error = "Mã độc giả không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getName())){
+        error = "Họ và tên độc giả không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getBirth())){
+        error = "Ngày sinh không được để trống.";
+        return false;
+    }
+    if(!isValidDate(reader.getBirth())){
+        error = "Ngày sinh không hợp lệ; định dạng phải là dd-MM-yyyy và ngày phải tồn tại.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getAddress())){
+        error = "Địa chỉ không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getPhoneNumber())){
+        error = "Số điện thoại không được để trống.";
+        return false;
+    }
+    if(reader.getId().find('|') != string::npos){
+        error = "Mã độc giả không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getName().find('|') != string::npos){
+        error = "Họ và tên không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getBirth().find('|') != string::npos){
+        error = "Ngày sinh không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getAddress().find('|') != string::npos){
+        error = "Địa chỉ không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getPhoneNumber().find('|') != string::npos){
+        error = "Số điện thoại không được chứa ký tự '|'.";
         return false;
     }
     if(findById(reader.getId()) != nullptr){
-        error = "Ma doc gia da ton tai.";
+        error = "Mã độc giả đã tồn tại.";
         return false;
     }
     insertLast(reader);
@@ -73,18 +112,61 @@ bool ReaderList::updateRecord(const string& id, const Reader& reader, string& er
     error.clear();
     Reader* existing = findById(id);
     if(existing == nullptr){
-        error = "Khong tim thay doc gia can cap nhat.";
+        error = "Không tìm thấy độc giả cần cập nhật.";
         return false;
     }
-    if(reader.getId().empty() || reader.getName().empty() || reader.getAddress().empty() ||
-       reader.getPhoneNumber().empty() || !isValidDate(reader.getBirth())){
-        error = "Thong tin doc gia khong hop le.";
+    if(isWhitespaceOnly(reader.getId())){
+        error = "Mã độc giả không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getName())){
+        error = "Họ và tên độc giả không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getBirth())){
+        error = "Ngày sinh không được để trống.";
+        return false;
+    }
+    if(!isValidDate(reader.getBirth())){
+        error = "Ngày sinh không hợp lệ; định dạng phải là dd-MM-yyyy và ngày phải tồn tại.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getAddress())){
+        error = "Địa chỉ không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(reader.getPhoneNumber())){
+        error = "Số điện thoại không được để trống.";
+        return false;
+    }
+    if(reader.getId().find('|') != string::npos){
+        error = "Mã độc giả không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getName().find('|') != string::npos){
+        error = "Họ và tên không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getBirth().find('|') != string::npos){
+        error = "Ngày sinh không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getAddress().find('|') != string::npos){
+        error = "Địa chỉ không được chứa ký tự '|'.";
+        return false;
+    }
+    if(reader.getPhoneNumber().find('|') != string::npos){
+        error = "Số điện thoại không được chứa ký tự '|'.";
+        return false;
+    }
+    if(normalizeIdentifier(existing->getId()) != normalizeIdentifier(reader.getId())){
+        error = "Không thể thay đổi mã độc giả.";
         return false;
     }
     for(ReaderNode* current = head; current != nullptr; current = current->next){
         if(&current->data != existing &&
            normalizeIdentifier(current->data.getId()) == normalizeIdentifier(reader.getId())){
-            error = "Ma doc gia da ton tai.";
+            error = "Mã độc giả đã tồn tại.";
             return false;
         }
     }
@@ -139,7 +221,7 @@ bool ReaderList::saveToFile(const string& filePath, string& error) const{
     error.clear();
     ofstream out(filePath.c_str());
     if(!out){
-        error = "Khong the mo file de luu danh sach doc gia!";
+        error = "Không thể mở tệp để lưu danh sách độc giả.";
         return false;
     }
 
@@ -155,7 +237,7 @@ bool ReaderList::saveToFile(const string& filePath, string& error) const{
 
     out.flush();
     if(!out){
-        error = "Loi khi ghi danh sach doc gia vao file!";
+        error = "Lỗi khi ghi danh sách độc giả vào tệp.";
         return false;
     }
     return true;
@@ -165,7 +247,7 @@ bool ReaderList::loadFromFile(const string& filePath, string& error){
     error.clear();
     ifstream in(filePath.c_str());
     if(!in){
-        error = "Khong tim thay file doc gia!";
+        error = "Không tìm thấy tệp danh sách độc giả.";
         return false;
     }
 
@@ -175,11 +257,20 @@ bool ReaderList::loadFromFile(const string& filePath, string& error){
     int lineNumber = 0;
     while(getline(in, line)){
         ++lineNumber;
+        if(lineNumber == 1){
+            stripUtf8Bom(line);
+        }
+        if(!line.empty() && line.back() == '\r'){
+            line.pop_back();
+        }
         if(line.empty()){
             continue;
         }
 
         vector<string> parts = splitDelimitedLine(line, '|');
+        for(string& part : parts){
+            part = trimWhitespace(part);
+        }
         bool duplicateId = false;
         if(parts.size() == 5 && !parts[0].empty()){
             const string normalizedId = normalizeIdentifier(parts[0]);
@@ -190,12 +281,27 @@ bool ReaderList::loadFromFile(const string& filePath, string& error){
                 }
             }
         }
-        if(parts.size() != 5 ||
-           parts[0].empty() || parts[1].empty() || parts[2].empty() ||
-           parts[3].empty() || parts[4].empty() || !isValidDate(parts[2]) ||
-           duplicateId){
-            error = "Du lieu doc gia khong hop le tai dong " + to_string(lineNumber)
-                + "; danh sach cu duoc giu nguyen.";
+        string reason;
+        if(parts.size() != 5){
+            reason = "cần đúng 5 trường (Mã độc giả|Họ tên|Ngày sinh|Địa chỉ|Số điện thoại)";
+        }else if(parts[0].empty()){
+            reason = "Mã độc giả không được để trống";
+        }else if(parts[1].empty()){
+            reason = "Họ và tên không được để trống";
+        }else if(parts[2].empty()){
+            reason = "Ngày sinh không được để trống";
+        }else if(!isValidDate(parts[2])){
+            reason = "Ngày sinh không hợp lệ; định dạng phải là dd-MM-yyyy và ngày phải tồn tại";
+        }else if(parts[3].empty()){
+            reason = "Địa chỉ không được để trống";
+        }else if(parts[4].empty()){
+            reason = "Số điện thoại không được để trống";
+        }else if(duplicateId){
+            reason = "Mã độc giả bị trùng";
+        }
+        if(!reason.empty()){
+            error = "Dữ liệu độc giả tại dòng " + to_string(lineNumber) + ": " + reason
+                + "; danh sách cũ được giữ nguyên.";
             return false;
         }
         readerIDs.push_back(normalizeIdentifier(parts[0]));
@@ -211,7 +317,7 @@ bool ReaderList::loadFromFile(const string& filePath, string& error){
     }
 
     if(in.bad()){
-        error = "Loi khi doc file doc gia; danh sach cu duoc giu nguyen.";
+        error = "Lỗi khi đọc tệp độc giả; danh sách cũ được giữ nguyên.";
         return false;
     }
 

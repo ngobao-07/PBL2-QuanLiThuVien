@@ -37,22 +37,22 @@ int main(int argc, char *argv[]){
     string error;
     QString filePath = findDataFile("books.txt");
     if(filePath.isEmpty()){
-        QMessageBox::warning(nullptr, "Không tìm thấy dữ liệu", "Không tìm thấy file books.txt.");
-    }else if(!library.books().loadFromFile(filePath.toStdString(), error)){
+        QMessageBox::warning(nullptr, "Không tìm thấy dữ liệu", "Không tìm thấy tệp danh sách sách (books.txt).");
+    }else if(!library.loadBooksFromFile(filePath.toStdString(), error)){
         QMessageBox::warning(nullptr, "Lỗi tải dữ liệu", QString::fromStdString(error));
     }
 
     filePath = findDataFile("readers.txt");
     if(filePath.isEmpty()){
-        QMessageBox::warning(nullptr, "Không tìm thấy dữ liệu", "Không tìm thấy file readers.txt.");
-    }else if(!library.readers().loadFromFile(filePath.toStdString(), error)){
+        QMessageBox::warning(nullptr, "Không tìm thấy dữ liệu", "Không tìm thấy tệp danh sách độc giả (readers.txt).");
+    }else if(!library.loadReadersFromFile(filePath.toStdString(), error)){
         QMessageBox::warning(nullptr, "Lỗi tải dữ liệu", QString::fromStdString(error));
     }
 
     filePath = findDataFile("borrow_slips.txt");
     if(filePath.isEmpty()){
-        QMessageBox::warning(nullptr, "Không tìm thấy dữ liệu", "Không tìm thấy file borrow_slips.txt.");
-    }else if(!library.borrows().loadFromFile(filePath.toStdString(), error)){
+        QMessageBox::warning(nullptr, "Không tìm thấy dữ liệu", "Không tìm thấy tệp danh sách phiếu mượn (borrow_slips.txt).");
+    }else if(!library.loadBorrowSlipsFromFile(filePath.toStdString(), error)){
         QMessageBox::warning(nullptr, "Lỗi tải dữ liệu", QString::fromStdString(error));
     }
     MainWindow w(library);

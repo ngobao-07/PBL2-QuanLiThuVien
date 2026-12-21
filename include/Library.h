@@ -18,6 +18,9 @@ class Library{
         BorrowList& borrows();
         const BorrowList& borrows() const;
 
+        bool loadBooksFromFile(const string& filePath, string& error);
+        bool loadReadersFromFile(const string& filePath, string& error);
+        bool loadBorrowSlipsFromFile(const string& filePath, string& error);
         bool removeBook(const string& id, string& error);
         bool removeReader(const string& id, string& error);
         bool createBorrow(const BorrowSlip& slip, string& error);

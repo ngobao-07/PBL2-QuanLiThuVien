@@ -1,4 +1,4 @@
-R001|Nguyễn Minh Anh|12-03-2005|12 Lê Lợi, Đà Nẵng|0905123001
+R001|Nguyễn Minh Khôi|12-03-2005|12 Lê Lợi, Đà Nẵng|0905123001
 R002|Trần Quốc Bảo|25-07-2004|45 Nguyễn Văn Linh, Đà Nẵng|0905123002
 R003|Lê Thu Hà|08-11-2005|18 Trần Phú, Đà Nẵng|0905123003
 R004|Phạm Gia Huy|30-01-2006|72 Điện Biên Phủ, Đà Nẵng|0905123004
@@ -18,3 +18,13 @@ R017|Võ Bảo Trân|14-07-2004|19 Lý Thường Kiệt, Đà Nẵng|0905123017
 R018|Đặng Quốc Việt|26-02-2006|41 Nguyễn Công Trứ, Đà Nẵng|0905123018
 R019|Bùi Khánh Ngọc|08-05-2005|63 Phan Đăng Lưu, Đà Nẵng|0905123019
 R020|Hoàng Anh Tuấn|30-10-2004|7 Nguyễn Văn Thoại, Đà Nẵng|0905123020
+R021|Nguyễn Hải Đăng|18-04-2005|14 Nguyễn Tất Thành, Đà Nẵng|0905123021
+R022|Lê Ngọc Mai|07-08-2004|25 Lê Đình Dương, Đà Nẵng|0905123022
+R023|Phạm Minh Đức|22-01-2006|39 Nguyễn Hoàng, Đà Nẵng|0905123023
+R024|Trần Bảo Ngọc|13-06-2005|8 Phan Thanh, Đà Nẵng|0905123024
+R025|Võ Thành Đạt|09-11-2004|56 Nguyễn Văn Thoại, Đà Nẵng|0905123025
+R026|Đỗ Phương Thảo|27-03-2006|31 Hàm Nghi, Đà Nẵng|0905123026
+R027|Bùi Quốc Anh|16-12-2005|22 Nguyễn Chí Thanh, Đà Nẵng|0905123027
+R028|Hoàng Khánh Linh|05-02-2004|47 Lê Duẩn, Đà Nẵng|0905123028
+R029|Đặng Gia Hân|24-09-2005|19 Trần Phú, Đà Nẵng|0905123029
+R030|Phan Tuấn Anh|11-07-2006|63 Điện Biên Phủ, Đà Nẵng|0905123030

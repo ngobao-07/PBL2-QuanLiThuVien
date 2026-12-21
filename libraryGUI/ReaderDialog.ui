@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ReaderDialog</class>
+ <widget class="QDialog" name="ReaderDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect></property>
+  <property name="windowTitle"><string>Quản lý độc giả</string></property>
+   <property name="styleSheet">
+    <string notr="true">QDialog { background: #17191d; color: #e5e7eb; }
+QLabel { color: #e5e7eb; font-size: 10pt; }
+QLabel#titleLabel { color: #f9fafb; font-size: 20px; font-weight: 700; padding: 4px 0; }
+QGroupBox { background: #202329; color: #f3f4f6; border: 1px solid #3b404a; border-radius: 6px; margin-top: 12px; padding-top: 12px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 6px; color: #f3f4f6; }
+QLineEdit, QComboBox { min-height: 34px; padding: 3px 9px; border: 1px solid #4b515d; border-radius: 4px; background: #2b2f36; color: #f3f4f6; }
+QPushButton { min-height: 34px; padding: 4px 13px; border: 1px solid #4b515d; border-radius: 4px; background: #30343c; color: #f3f4f6; }
+QPushButton:hover { background: #3b414b; }
+QPushButton#m_saveFormButton { background: #2563eb; color: white; border: 1px solid #2563eb; font-weight: 600; }
+QTableWidget { background: #202329; color: #f3f4f6; alternate-background-color: #252930; gridline-color: #3b404a; border: 1px solid #3b404a; }
+QTableWidget::item:selected { background: #1d4ed8; color: white; }
+QHeaderView::section { background: #30343c; color: #f3f4f6; padding: 9px; border: none; border-right: 1px solid #454b56; font-weight: 600; }</string>
+   </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item><widget class="QLabel" name="titleLabel"><property name="text"><string>Quản lý độc giả</string></property></widget></item>
+   <item>
+    <widget class="QGroupBox" name="formGroup">
+     <property name="title"><string>Thông tin độc giả</string></property>
+     <layout class="QGridLayout" name="formLayout">
+      <item row="0" column="0"><widget class="QLabel" name="labelId"><property name="text"><string>Mã độc giả</string></property></widget></item>
+      <item row="0" column="1"><widget class="QLabel" name="labelName"><property name="text"><string>Họ và tên</string></property></widget></item>
+      <item row="0" column="2"><widget class="QLabel" name="labelBirth"><property name="text"><string>Ngày sinh</string></property></widget></item>
+      <item row="1" column="0"><widget class="QLineEdit" name="m_idEdit"><property name="placeholderText"><string>Ví dụ: R013</string></property></widget></item>
+      <item row="1" column="1"><widget class="QLineEdit" name="m_nameEdit"><property name="placeholderText"><string>Họ và tên</string></property></widget></item>
+      <item row="1" column="2"><widget class="QLineEdit" name="m_birthEdit"><property name="placeholderText"><string>dd-MM-yyyy</string></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="labelAddress"><property name="text"><string>Địa chỉ</string></property></widget></item>
+      <item row="2" column="2"><widget class="QLabel" name="labelPhone"><property name="text"><string>Số điện thoại</string></property></widget></item>
+      <item row="3" column="0"><widget class="QLineEdit" name="m_addressEdit"><property name="placeholderText"><string>Địa chỉ</string></property></widget></item>
+      <item row="3" column="2"><widget class="QLineEdit" name="m_phoneEdit"><property name="placeholderText"><string>Số điện thoại</string></property></widget></item>
+      <item row="4" column="0" colspan="3">
+       <layout class="QHBoxLayout" name="formActions">
+        <item><widget class="QPushButton" name="m_saveFormButton"><property name="text"><string>Thêm độc giả</string></property></widget></item>
+        <item><widget class="QPushButton" name="clearButton"><property name="text"><string>Xóa trắng</string></property></widget></item>
+        <item><spacer name="formSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+        <item><widget class="QPushButton" name="openButton"><property name="text"><string>Mở tệp</string></property></widget></item>
+        <item><widget class="QPushButton" name="saveButton"><property name="text"><string>Lưu tệp</string></property></widget></item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="toolsLayout">
+     <item><widget class="QLineEdit" name="m_searchEdit"><property name="placeholderText"><string>Tìm theo mã, tên, địa chỉ hoặc số điện thoại</string></property></widget></item>
+     <item><widget class="QPushButton" name="searchButton"><property name="text"><string>Tìm</string></property></widget></item>
+     <item><widget class="QPushButton" name="showAllButton"><property name="text"><string>Hiện tất cả</string></property></widget></item>
+     <item><spacer name="toolsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QComboBox" name="m_sortColumn"><item><property name="text"><string>Mã độc giả</string></property></item><item><property name="text"><string>Họ và tên</string></property></item><item><property name="text"><string>Ngày sinh</string></property></item><item><property name="text"><string>Địa chỉ</string></property></item><item><property name="text"><string>Số điện thoại</string></property></item></widget></item>
+     <item><widget class="QPushButton" name="sortButton"><property name="text"><string>Sắp xếp A-Z</string></property></widget></item>
+     <item><widget class="QPushButton" name="editButton"><property name="text"><string>Sửa</string></property></widget></item>
+     <item><widget class="QPushButton" name="deleteButton"><property name="text"><string>Xóa</string></property></widget></item>
+    </layout>
+   </item>
+   <item><widget class="QTableWidget" name="m_readerTable"><property name="columnCount"><number>5</number></property><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="alternatingRowColors"><bool>true</bool></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

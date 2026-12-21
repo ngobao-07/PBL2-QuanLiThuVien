@@ -8,6 +8,10 @@
 #include <QMessageBox>
 #include <QTableWidgetItem>
 #include <QFileDialog>
+#include <QDir>
+#include <QFileInfo>
+#include <QCoreApplication>
+#include <QPushButton>
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -47,12 +51,26 @@ void MainWindow::on_btnAdd_clicked(){
     book.setAuthor(toString(ui->txtAuthor->text().trimmed()));
     book.setCategory(toString(ui->txtCategory->text().trimmed()));
 
+    const QString quantityText = ui->txtQuantity->text().trimmed();
+    if(quantityText.isEmpty()){
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Tổng số lượng không được để trống.");
+        return;
+    }
     bool quantityOK = false;
+    const int quantity = quantityText.toInt(&quantityOK);
+    if(!quantityOK){
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Tổng số lượng phải là số nguyên.");
+        return;
+    }
+    const QString availableText = ui->txtAvailable->text().trimmed();
+    if(availableText.isEmpty()){
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Số lượng còn lại không được để trống.");
+        return;
+    }
     bool availableOK = false;
-    const int quantity = ui->txtQuantity->text().toInt(&quantityOK);
-    const int available = ui->txtAvailable->text().toInt(&availableOK);
-    if(!quantityOK || !availableOK){
-        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Hãy kiểm tra lại tổng số và còn lại.");
+    const int available = availableText.toInt(&availableOK);
+    if(!availableOK){
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Số lượng còn lại phải là số nguyên.");
         return;
     }
     book.setQuantity(quantity);
@@ -60,6 +78,7 @@ void MainWindow::on_btnAdd_clicked(){
 
     string error;
     bool saved = false;
+    const bool addingBook = editingRow < 0;
     if(editingRow >= 0){
         const vector<Book> books = m_library.books().records();
         if(editingRow >= static_cast<int>(books.size())){
@@ -76,34 +95,56 @@ void MainWindow::on_btnAdd_clicked(){
     }
     renderBooks();
     clearBookForm();
+    if(addingBook){
+        QMessageBox::information(this, "Thêm sách thành công", "Sách đã được thêm vào danh sách.");
+    }
 }
 
 void MainWindow::on_btnSave_clicked(){
-    const QString filePath = QFileDialog::getSaveFileName(this, "Lưu danh sách sách", "books.txt", "Text File (*.txt)");
+    QString defaultPath = "books.txt";
+    QStringList startPaths;
+    startPaths << QDir::currentPath() << QCoreApplication::applicationDirPath();
+    for(const QString& startPath : startPaths){
+        QDir directory(startPath);
+        for(int depth = 0; depth < 7; ++depth){
+            const QString candidate = directory.filePath("data/books.txt");
+            if(QFileInfo::exists(candidate)){
+                defaultPath = QDir::cleanPath(candidate);
+                break;
+            }
+            if(!directory.cdUp()){
+                break;
+            }
+        }
+        if(defaultPath != "books.txt"){
+            break;
+        }
+    }
+    const QString filePath = QFileDialog::getSaveFileName(this, "Lưu danh sách sách", defaultPath, "Tệp văn bản (*.txt)");
     if(filePath.isEmpty()){
         return;
     }
     string error;
     if(!m_library.books().saveToFile(toString(filePath), error)){
-        QMessageBox::critical(this, "Lỗi lưu file", QString::fromStdString(error));
+        QMessageBox::critical(this, "Lỗi lưu tệp", QString::fromStdString(error));
         return;
     }
     QMessageBox::information(this, "Đã lưu", "Danh sách đã được lưu.");
 }
 
 void MainWindow::on_btnReload_clicked(){
-    const QString filePath = QFileDialog::getOpenFileName(this, "Mở danh sách sách", QString(), "Text Files (*.txt)");
+    const QString filePath = QFileDialog::getOpenFileName(this, "Mở danh sách sách", QString(), "Tệp văn bản (*.txt)");
     if(filePath.isEmpty()){
         return;
     }
     string error;
-    if(!m_library.books().loadFromFile(toString(filePath), error)){
-        QMessageBox::warning(this, "File không hợp lệ", QString::fromStdString(error));
+    if(!m_library.loadBooksFromFile(toString(filePath), error)){
+        QMessageBox::warning(this, "Tệp không hợp lệ", QString::fromStdString(error));
         return;
     }
     renderBooks();
     clearBookForm();
-    QMessageBox::information(this, "Đã đọc file", "Danh sách sách đã được tải.");
+    QMessageBox::information(this, "Đã đọc tệp", "Danh sách sách đã được tải.");
 }
 
 void MainWindow::on_btnSearch_clicked(){
@@ -139,7 +180,11 @@ void MainWindow::on_btnDelete_clicked(){
         QMessageBox::warning(this, "Chưa chọn sách", "Hãy chọn một dòng sách cần xóa.");
         return;
     }
-    if(QMessageBox::question(this, "Xác nhận xóa", "Bạn có chắc muốn xóa sách đã chọn?") != QMessageBox::Yes){
+    QMessageBox confirmation(QMessageBox::Question, "Xác nhận xóa", "Bạn có chắc muốn xóa sách đã chọn?", QMessageBox::NoButton, this);
+    QPushButton* confirmButton = confirmation.addButton("Có", QMessageBox::YesRole);
+    confirmation.addButton("Không", QMessageBox::NoRole);
+    confirmation.exec();
+    if(confirmation.clickedButton() != confirmButton){
         return;
     }
     string error;

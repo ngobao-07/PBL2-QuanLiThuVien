@@ -1,13 +1,13 @@
-B001|Doraemon tập 1|Fujiko F. Fujio|Truyện tranh|10|9
+B001|Doraemon tập 1|Fujiko F. Fujio|Truyện tranh|10|10
 B002|Doraemon tập 2|Fujiko F. Fujio|Truyện tranh|8|7
-B003|Mắt biếc|Nguyễn Nhật Ánh|Tiểu thuyết|12|10
+B003|Mắt biếc|Nguyễn Nhật Ánh|Tiểu thuyết|12|11
 B004|Cho tôi xin một vé đi tuổi thơ|Nguyễn Nhật Ánh|Tiểu thuyết|10|9
 B005|Dế mèn phiêu lưu ký|Tô Hoài|Thiếu nhi|15|14
-B006|Số đỏ|Vũ Trọng Phụng|Văn học Việt Nam|7|7
+B006|Số đỏ|Vũ Trọng Phụng|Văn học Việt Nam|7|6
 B007|Tắt đèn|Ngô Tất Tố|Văn học Việt Nam|9|8
 B008|Harry Potter và Hòn đá Phù thủy|J. K. Rowling|Fantasy|10|9
 B009|Nhà giả kim|Paulo Coelho|Tiểu thuyết|8|7
-B010|Lập trình C++ cơ bản|Phạm Văn Ất|Công nghệ thông tin|6|6
+B010|Lập trình C++ cơ bản|Phạm Văn Ất|Công nghệ thông tin|6|5
 B011|Đắc nhân tâm|Dale Carnegie|Kỹ năng sống|11|10
 B012|Tuổi trẻ đáng giá bao nhiêu|Rosie Nguyễn|Kỹ năng sống|9|9
 B013|Thám tử lừng danh Conan|Gosho Aoyama|Truyện tranh|20|20
@@ -18,3 +18,13 @@ B017|Những người khốn khổ|Victor Hugo|Văn học nước ngoài|7|7
 B018|Không gia đình|Hector Malot|Văn học nước ngoài|6|6
 B019|Búp sen xanh|Sơn Tùng|Văn học thiếu nhi|5|5
 B020|Học ăn, học nói, học gói, học mở|Nguyễn Lân|Kỹ năng sống|4|4
+B021|Cây cam ngọt của tôi|José Mauro de Vasconcelos|Văn học nước ngoài|8|8
+B022|Totto-chan bên cửa sổ|Tetsuko Kuroyanagi|Thiếu nhi|6|6
+B023|Tuổi thơ dữ dội|Phùng Quán|Văn học Việt Nam|9|9
+B024|Đi tìm lẽ sống|Viktor E. Frankl|Tâm lý|7|6
+B025|Rừng Na Uy|Haruki Murakami|Tiểu thuyết|7|6
+B026|Clean Code|Robert C. Martin|Công nghệ thông tin|10|9
+B027|Nhà thờ Đức Bà Paris|Victor Hugo|Văn học nước ngoài|8|8
+B028|Mật mã Da Vinci|Dan Brown|Trinh thám|6|5
+B029|Những tấm lòng cao cả|Edmondo De Amicis|Văn học thiếu nhi|12|11
+B030|Tư duy nhanh và chậm|Daniel Kahneman|Tâm lý|4|3

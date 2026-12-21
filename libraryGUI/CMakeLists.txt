@@ -19,8 +19,10 @@ set(PROJECT_SOURCES
         mainwindow.ui
         BorrowDialog.cpp
         BorrowDialog.h
+        BorrowDialog.ui
         ReaderDialog.cpp
         ReaderDialog.h
+        ReaderDialog.ui
         ../src/LinkedList.cpp
         ../src/Book.cpp
         ../src/BookList.cpp

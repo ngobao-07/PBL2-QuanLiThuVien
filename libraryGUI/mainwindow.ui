@@ -207,14 +207,14 @@ QHeaderView::section { background: #30343c; color: #f3f4f6; padding: 9px; border
          <item>
           <widget class="QPushButton" name="btnReload">
            <property name="text">
-            <string>Mở file</string>
+            <string>Mở tệp</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="btnSave">
            <property name="text">
-            <string>Lưu file</string>
+            <string>Lưu tệp</string>
            </property>
           </widget>
          </item>
