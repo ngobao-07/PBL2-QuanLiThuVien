@@ -9,12 +9,14 @@ class QLineEdit;
 class QPushButton;
 class QTableWidget;
 class QTableWidgetItem;
+namespace Ui { class BorrowDialog; }
 
 class BorrowDialog : public QDialog{
     Q_OBJECT
 
 public:
     explicit BorrowDialog(Library& library, QWidget *parent = nullptr);
+    ~BorrowDialog() override;
 
 private slots:
     void addBorrow();
@@ -45,6 +47,7 @@ private:
     QPushButton *m_readerFileButton;
     QString m_borrowFilePath;
     QString m_readerFilePath;
+    Ui::BorrowDialog *ui;
 };
 
 #endif

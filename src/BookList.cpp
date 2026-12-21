@@ -55,14 +55,48 @@ const Book* BookList::findById(const string& id) const{
 
 bool BookList::addRecord(const Book& book, string& error){
     error.clear();
-    if(book.getBookID().empty() || book.getTitle().empty() ||
-       book.getAuthor().empty() || book.getCategory().empty()){
-        error = "Vui lòng nhập đầy đủ thông tin sách.";
+    if(isWhitespaceOnly(book.getBookID())){
+        error = "Mã sách không được để trống.";
         return false;
     }
-    if(book.getQuantity() < 0 || book.getAvailableQuantity() < 0 ||
-       book.getAvailableQuantity() > book.getQuantity()){
-        error = "Số lượng sách không hợp lệ.";
+    if(isWhitespaceOnly(book.getTitle())){
+        error = "Tên sách không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(book.getAuthor())){
+        error = "Tác giả không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(book.getCategory())){
+        error = "Thể loại không được để trống.";
+        return false;
+    }
+    if(book.getBookID().find('|') != string::npos){
+        error = "Mã sách không được chứa ký tự '|'.";
+        return false;
+    }
+    if(book.getTitle().find('|') != string::npos){
+        error = "Tên sách không được chứa ký tự '|'.";
+        return false;
+    }
+    if(book.getAuthor().find('|') != string::npos){
+        error = "Tác giả không được chứa ký tự '|'.";
+        return false;
+    }
+    if(book.getCategory().find('|') != string::npos){
+        error = "Thể loại không được chứa ký tự '|'.";
+        return false;
+    }
+    if(book.getQuantity() < 0){
+        error = "Tổng số lượng sách không được là số âm.";
+        return false;
+    }
+    if(book.getAvailableQuantity() < 0){
+        error = "Số lượng sách còn lại không được là số âm.";
+        return false;
+    }
+    if(book.getAvailableQuantity() > book.getQuantity()){
+        error = "Số lượng sách còn lại không được lớn hơn tổng số lượng.";
         return false;
     }
     if(findById(book.getBookID()) != nullptr){
@@ -81,14 +115,59 @@ bool BookList::updateRecord(const string& id, const Book& book, string& error){
         error = "Không tìm thấy sách cần cập nhật.";
         return false;
     }
-    if(book.getBookID().empty() || book.getTitle().empty() ||
-       book.getAuthor().empty() || book.getCategory().empty()){
-        error = "Vui lòng nhập đầy đủ thông tin sách.";
+    if(isWhitespaceOnly(book.getBookID())){
+        error = "Mã sách không được để trống.";
         return false;
     }
-    if(book.getQuantity() < 0 || book.getAvailableQuantity() < 0 ||
-       book.getAvailableQuantity() > book.getQuantity()){
-        error = "Số lượng sách không hợp lệ.";
+    if(isWhitespaceOnly(book.getTitle())){
+        error = "Tên sách không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(book.getAuthor())){
+        error = "Tác giả không được để trống.";
+        return false;
+    }
+    if(isWhitespaceOnly(book.getCategory())){
+        error = "Thể loại không được để trống.";
+        return false;
+    }
+    if(book.getBookID().find('|') != string::npos){
+        error = "Mã sách không được chứa ký tự '|'.";
+        return false;
+    }
+    if(book.getTitle().find('|') != string::npos){
+        error = "Tên sách không được chứa ký tự '|'.";
+        return false;
+    }
+    if(book.getAuthor().find('|') != string::npos){
+        error = "Tác giả không được chứa ký tự '|'.";
+        return false;
+    }
+    if(book.getCategory().find('|') != string::npos){
+        error = "Thể loại không được chứa ký tự '|'.";
+        return false;
+    }
+    if(normalizeIdentifier(existing->getBookID()) != normalizeIdentifier(book.getBookID())){
+        error = "Không thể thay đổi mã sách khi sách có liên kết phiếu mượn.";
+        return false;
+    }
+    if(book.getQuantity() < 0){
+        error = "Tổng số lượng sách không được là số âm.";
+        return false;
+    }
+    if(book.getAvailableQuantity() < 0){
+        error = "Số lượng sách còn lại không được là số âm.";
+        return false;
+    }
+    if(book.getAvailableQuantity() > book.getQuantity()){
+        error = "Số lượng sách còn lại không được lớn hơn tổng số lượng.";
+        return false;
+    }
+    const int adjustedAvailable = existing->getAvailableQuantity()
+        + (book.getQuantity() - existing->getQuantity());
+    if(book.getAvailableQuantity() != adjustedAvailable ||
+       adjustedAvailable < 0 || adjustedAvailable > book.getQuantity()){
+        error = "Số lượng còn lại phải thay đổi cùng theo tổng số lượng.";
         return false;
     }
     for(BookNode* current = head; current != nullptr; current = current->next){
@@ -150,7 +229,7 @@ bool BookList::saveToFile(const string& filePath, string& error) const{
     error.clear();
     ofstream out(filePath.c_str());
     if(!out){
-        error = "Khong the mo file de luu danh sach sach!";
+        error = "Không thể mở tệp để lưu danh sách sách.";
         return false;
     }
 
@@ -167,7 +246,7 @@ bool BookList::saveToFile(const string& filePath, string& error) const{
 
     out.flush();
     if(!out){
-        error = "Loi khi ghi danh sach sach vao file!";
+        error = "Lỗi khi ghi danh sách sách vào tệp.";
         return false;
     }
     return true;
@@ -177,7 +256,7 @@ bool BookList::loadFromFile(const string& filePath, string& error){
     error.clear();
     ifstream in(filePath.c_str());
     if(!in){
-        error = "Khong tim thay file sach!";
+        error = "Không tìm thấy tệp danh sách sách.";
         return false;
     }
 
@@ -187,11 +266,20 @@ bool BookList::loadFromFile(const string& filePath, string& error){
     int lineNumber = 0;
     while(getline(in, line)){
         ++lineNumber;
+        if(lineNumber == 1){
+            stripUtf8Bom(line);
+        }
+        if(!line.empty() && line.back() == '\r'){
+            line.pop_back();
+        }
         if(line.empty()){
             continue;
         }
 
         vector<string> parts = splitDelimitedLine(line, '|');
+        for(string& part : parts){
+            part = trimWhitespace(part);
+        }
         int quantity = 0;
         int availableQuantity = 0;
         bool duplicateId = false;
@@ -204,12 +292,33 @@ bool BookList::loadFromFile(const string& filePath, string& error){
                 }
             }
         }
-        if(parts.size() != 6 ||
-           parts[0].empty() || parts[1].empty() || parts[2].empty() || parts[3].empty() ||
-           !parseInteger(parts[4], quantity) || !parseInteger(parts[5], availableQuantity) ||
-           quantity < 0 || availableQuantity < 0 || availableQuantity > quantity || duplicateId){
-            error = "Du lieu sach khong hop le tai dong " + to_string(lineNumber)
-                + "; danh sach cu duoc giu nguyen.";
+        string reason;
+        if(parts.size() != 6){
+            reason = "cần đúng 6 trường (Mã sách|Tên sách|Tác giả|Thể loại|Tổng số lượng|Số lượng còn lại)";
+        }else if(parts[0].empty()){
+            reason = "Mã sách không được để trống";
+        }else if(parts[1].empty()){
+            reason = "Tên sách không được để trống";
+        }else if(parts[2].empty()){
+            reason = "Tác giả không được để trống";
+        }else if(parts[3].empty()){
+            reason = "Thể loại không được để trống";
+        }else if(!parseInteger(parts[4], quantity)){
+            reason = "Tổng số lượng phải là số nguyên";
+        }else if(!parseInteger(parts[5], availableQuantity)){
+            reason = "Số lượng còn lại phải là số nguyên";
+        }else if(quantity < 0){
+            reason = "Tổng số lượng không được là số âm";
+        }else if(availableQuantity < 0){
+            reason = "Số lượng còn lại không được là số âm";
+        }else if(availableQuantity > quantity){
+            reason = "Số lượng còn lại không được lớn hơn tổng số lượng";
+        }else if(duplicateId){
+            reason = "Mã sách bị trùng";
+        }
+        if(!reason.empty()){
+            error = "Dữ liệu sách tại dòng " + to_string(lineNumber) + ": " + reason
+                + "; danh sách cũ được giữ nguyên.";
             return false;
         }
         bookIDs.push_back(normalizeIdentifier(parts[0]));
@@ -226,7 +335,7 @@ bool BookList::loadFromFile(const string& filePath, string& error){
     }
 
     if(in.bad()){
-        error = "Loi khi doc file sach; danh sach cu duoc giu nguyen.";
+        error = "Lỗi khi đọc tệp sách; danh sách cũ được giữ nguyên.";
         return false;
     }
 

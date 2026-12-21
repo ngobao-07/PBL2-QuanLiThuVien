@@ -1,4 +1,5 @@
 #include "ReaderDialog.h"
+#include "ui_ReaderDialog.h"
 
 #include <QAbstractItemView>
 #include <QComboBox>
@@ -42,124 +43,47 @@ ReaderDialog::ReaderDialog(Library& library, QWidget *parent) :
     m_sortColumn(nullptr),
     m_readerTable(nullptr),
     m_saveFormButton(nullptr),
-    m_editingRow(-1){
+    m_editingRow(-1),
+    ui(nullptr){
     buildInterface();
     m_filePath = findDefaultFile("readers.txt");
     renderReaders();
 }
 
+ReaderDialog::~ReaderDialog(){
+    delete ui;
+}
+
 void ReaderDialog::buildInterface(){
-    setWindowTitle("Quản lý độc giả");
-    resize(1100, 700);
+    ui = new Ui::ReaderDialog();
+    ui->setupUi(this);
+    m_idEdit = ui->m_idEdit;
+    m_nameEdit = ui->m_nameEdit;
+    m_birthEdit = ui->m_birthEdit;
+    m_addressEdit = ui->m_addressEdit;
+    m_phoneEdit = ui->m_phoneEdit;
+    m_searchEdit = ui->m_searchEdit;
+    m_sortColumn = ui->m_sortColumn;
+    m_readerTable = ui->m_readerTable;
+    m_saveFormButton = ui->m_saveFormButton;
 
-    QVBoxLayout *mainLayout = new QVBoxLayout(this);
-    QLabel *title = new QLabel("Quản lý độc giả", this);
-    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #f9fafb; padding: 4px 0;");
-    mainLayout->addWidget(title);
-
-    QGroupBox *formGroup = new QGroupBox("Thông tin độc giả", this);
-    QGridLayout *formLayout = new QGridLayout(formGroup);
-    m_idEdit = new QLineEdit(formGroup);
-    m_nameEdit = new QLineEdit(formGroup);
-    m_birthEdit = new QLineEdit(formGroup);
-    m_addressEdit = new QLineEdit(formGroup);
-    m_phoneEdit = new QLineEdit(formGroup);
-    m_idEdit->setPlaceholderText("Ví dụ: R013");
-    m_nameEdit->setPlaceholderText("Họ và tên");
-    m_birthEdit->setPlaceholderText("dd-MM-yyyy");
-    m_addressEdit->setPlaceholderText("Địa chỉ");
-    m_phoneEdit->setPlaceholderText("Số điện thoại");
-
-    formLayout->addWidget(new QLabel("Mã độc giả", formGroup), 0, 0);
-    formLayout->addWidget(new QLabel("Họ và tên", formGroup), 0, 1);
-    formLayout->addWidget(new QLabel("Ngày sinh", formGroup), 0, 2);
-    formLayout->addWidget(m_idEdit, 1, 0);
-    formLayout->addWidget(m_nameEdit, 1, 1);
-    formLayout->addWidget(m_birthEdit, 1, 2);
-    formLayout->addWidget(new QLabel("Địa chỉ", formGroup), 2, 0, 1, 2);
-    formLayout->addWidget(new QLabel("Số điện thoại", formGroup), 2, 2);
-    formLayout->addWidget(m_addressEdit, 3, 0, 1, 2);
-    formLayout->addWidget(m_phoneEdit, 3, 2);
-    formLayout->setColumnStretch(0, 1);
-    formLayout->setColumnStretch(1, 1);
-    formLayout->setColumnStretch(2, 1);
-
-    QHBoxLayout *formActions = new QHBoxLayout();
-    m_saveFormButton = new QPushButton("Thêm độc giả", formGroup);
-    m_saveFormButton->setObjectName("readerSaveFormButton");
-    QPushButton *clearButton = new QPushButton("Xóa trắng", formGroup);
-    QPushButton *openButton = new QPushButton("Mở file", formGroup);
-    QPushButton *saveButton = new QPushButton("Lưu file", formGroup);
-    formActions->addWidget(m_saveFormButton);
-    formActions->addWidget(clearButton);
-    formActions->addStretch();
-    formActions->addWidget(openButton);
-    formActions->addWidget(saveButton);
-    formLayout->addLayout(formActions, 4, 0, 1, 3);
-    mainLayout->addWidget(formGroup);
-
-    QHBoxLayout *toolsLayout = new QHBoxLayout();
-    m_searchEdit = new QLineEdit(this);
-    m_searchEdit->setPlaceholderText("Tìm theo mã, tên, địa chỉ hoặc số điện thoại");
-    QPushButton *searchButton = new QPushButton("Tìm", this);
-    QPushButton *showAllButton = new QPushButton("Hiện tất cả", this);
-    m_sortColumn = new QComboBox(this);
-    m_sortColumn->addItems(QStringList() << "Mã độc giả" << "Họ và tên" << "Ngày sinh" << "Địa chỉ" << "Số điện thoại");
-    QPushButton *sortButton = new QPushButton("Sắp xếp A-Z", this);
-    QPushButton *editButton = new QPushButton("Sửa", this);
-    QPushButton *deleteButton = new QPushButton("Xóa", this);
-    toolsLayout->addWidget(m_searchEdit, 1);
-    toolsLayout->addWidget(searchButton);
-    toolsLayout->addWidget(showAllButton);
-    toolsLayout->addStretch();
-    toolsLayout->addWidget(m_sortColumn);
-    toolsLayout->addWidget(sortButton);
-    toolsLayout->addWidget(editButton);
-    toolsLayout->addWidget(deleteButton);
-    mainLayout->addLayout(toolsLayout);
-
-    m_readerTable = new QTableWidget(this);
     m_readerTable->setColumnCount(5);
     m_readerTable->setHorizontalHeaderLabels(
         QStringList() << "Mã độc giả" << "Họ và tên" << "Ngày sinh" << "Địa chỉ" << "Số điện thoại"
     );
     m_readerTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-    m_readerTable->setSelectionBehavior(QAbstractItemView::SelectRows);
-    m_readerTable->setSelectionMode(QAbstractItemView::SingleSelection);
-    m_readerTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    m_readerTable->setAlternatingRowColors(true);
-    mainLayout->addWidget(m_readerTable, 1);
-
     connect(m_saveFormButton, &QPushButton::clicked, this, &ReaderDialog::addOrUpdateReader);
-    connect(clearButton, &QPushButton::clicked, this, &ReaderDialog::clearForm);
-    connect(openButton, &QPushButton::clicked, this, &ReaderDialog::openReaderFile);
-    connect(saveButton, &QPushButton::clicked, this, &ReaderDialog::saveReaderFile);
-    connect(searchButton, &QPushButton::clicked, this, &ReaderDialog::searchReaders);
+    connect(ui->clearButton, &QPushButton::clicked, this, &ReaderDialog::clearForm);
+    connect(ui->openButton, &QPushButton::clicked, this, &ReaderDialog::openReaderFile);
+    connect(ui->saveButton, &QPushButton::clicked, this, &ReaderDialog::saveReaderFile);
+    connect(ui->searchButton, &QPushButton::clicked, this, &ReaderDialog::searchReaders);
     connect(m_searchEdit, &QLineEdit::returnPressed, this, &ReaderDialog::searchReaders);
-    connect(showAllButton, &QPushButton::clicked, this, &ReaderDialog::showAllReaders);
-    connect(sortButton, &QPushButton::clicked, this, &ReaderDialog::sortReaders);
-    connect(editButton, &QPushButton::clicked, this, &ReaderDialog::loadSelectedReader);
-    connect(deleteButton, &QPushButton::clicked, this, &ReaderDialog::deleteSelectedReader);
+    connect(ui->showAllButton, &QPushButton::clicked, this, &ReaderDialog::showAllReaders);
+    connect(ui->sortButton, &QPushButton::clicked, this, &ReaderDialog::sortReaders);
+    connect(ui->editButton, &QPushButton::clicked, this, &ReaderDialog::loadSelectedReader);
+    connect(ui->deleteButton, &QPushButton::clicked, this, &ReaderDialog::deleteSelectedReader);
     connect(m_readerTable, &QTableWidget::cellDoubleClicked, this, &ReaderDialog::onReaderCellDoubleClicked);
 
-    setStyleSheet(
-        "QDialog { background: #17191d; color: #e5e7eb; }"
-        "QLabel { color: #e5e7eb; font-size: 10pt; }"
-        "QGroupBox { background: #202329; color: #f3f4f6; border: 1px solid #3b404a; "
-        "border-radius: 6px; margin-top: 12px; padding-top: 12px; font-weight: 600; }"
-        "QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 6px; }"
-        "QLineEdit, QComboBox { min-height: 34px; padding: 3px 9px; border: 1px solid #4b515d; "
-        "border-radius: 4px; background: #2b2f36; color: #f3f4f6; }"
-        "QPushButton { min-height: 34px; padding: 4px 13px; border: 1px solid #4b515d; "
-        "border-radius: 4px; background: #30343c; color: #f3f4f6; }"
-        "QPushButton:hover { background: #3b414b; }"
-        "QPushButton#readerSaveFormButton { background: #2563eb; color: white; font-weight: 600; }"
-        "QTableWidget { background: #202329; color: #f3f4f6; alternate-background-color: #252930; "
-        "gridline-color: #3b404a; border: 1px solid #3b404a; }"
-        "QTableWidget::item:selected { background: #1d4ed8; color: white; }"
-        "QHeaderView::section { background: #30343c; color: #f3f4f6; padding: 9px; "
-        "border: none; border-right: 1px solid #454b56; font-weight: 600; }"
-    );
 }
 
 void ReaderDialog::addOrUpdateReader(){
@@ -206,7 +130,11 @@ void ReaderDialog::deleteSelectedReader(){
         QMessageBox::warning(this, "Chưa chọn độc giả", "Hãy chọn độc giả cần xóa.");
         return;
     }
-    if(QMessageBox::question(this, "Xác nhận xóa", "Bạn có chắc muốn xóa độc giả đã chọn?") != QMessageBox::Yes){
+    QMessageBox confirmation(QMessageBox::Question, "Xác nhận xóa", "Bạn có chắc muốn xóa độc giả đã chọn?", QMessageBox::NoButton, this);
+    QPushButton* confirmButton = confirmation.addButton("Có", QMessageBox::YesRole);
+    confirmation.addButton("Không", QMessageBox::NoRole);
+    confirmation.exec();
+    if(confirmation.clickedButton() != confirmButton){
         return;
     }
     string error;
@@ -242,11 +170,12 @@ void ReaderDialog::showAllReaders(){
 void ReaderDialog::sortReaders(){
     m_library.readers().sortByColumn(m_sortColumn->currentIndex());
     renderReaders();
+    clearForm();
 }
 
 void ReaderDialog::openReaderFile(){
     const QString filePath = QFileDialog::getOpenFileName(
-        this, "Mở danh sách độc giả", m_filePath, "Text Files (*.txt)"
+        this, "Mở danh sách độc giả", m_filePath, "Tệp văn bản (*.txt)"
     );
     if(!filePath.isEmpty() && loadFile(filePath, true)){
         m_filePath = filePath;
@@ -259,7 +188,7 @@ void ReaderDialog::saveReaderFile(){
         this,
         "Lưu danh sách độc giả",
         m_filePath.isEmpty() ? "readers.txt" : m_filePath,
-        "Text Files (*.txt)"
+        "Tệp văn bản (*.txt)"
     );
     if(filePath.isEmpty()){
         return;
@@ -267,7 +196,7 @@ void ReaderDialog::saveReaderFile(){
 
     string error;
     if(!m_library.readers().saveToFile(filePath.toStdString(), error)){
-        QMessageBox::critical(this, "Lỗi lưu file", QString::fromStdString(error));
+        QMessageBox::critical(this, "Lỗi lưu tệp", QString::fromStdString(error));
         return;
     }
     m_filePath = filePath;
@@ -301,15 +230,15 @@ void ReaderDialog::renderReaders(){
 
 bool ReaderDialog::loadFile(const QString& filePath, bool showMessages){
     string error;
-    if(!m_library.readers().loadFromFile(filePath.toStdString(), error)){
+    if(!m_library.loadReadersFromFile(filePath.toStdString(), error)){
         if(showMessages){
-            QMessageBox::warning(this, "File không hợp lệ", QString::fromStdString(error));
+            QMessageBox::warning(this, "Tệp không hợp lệ", QString::fromStdString(error));
         }
         return false;
     }
     renderReaders();
     if(showMessages){
-        QMessageBox::information(this, "Đã đọc file", "Đã nạp " + QString::number(m_library.readers().records().size()) + " độc giả.");
+        QMessageBox::information(this, "Đã đọc tệp", "Đã nạp " + QString::number(m_library.readers().records().size()) + " độc giả.");
     }
     return true;
 }

@@ -9,12 +9,14 @@ class QComboBox;
 class QLineEdit;
 class QPushButton;
 class QTableWidget;
+namespace Ui { class ReaderDialog; }
 
 class ReaderDialog : public QDialog{
     Q_OBJECT
 
 public:
     explicit ReaderDialog(Library& library, QWidget *parent = nullptr);
+    ~ReaderDialog() override;
 
 private slots:
     void addOrUpdateReader();
@@ -47,6 +49,7 @@ private:
     QPushButton *m_saveFormButton;
     QString m_filePath;
     int m_editingRow;
+    Ui::ReaderDialog *ui;
 };
 
 #endif
