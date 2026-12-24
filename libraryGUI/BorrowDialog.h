@@ -3,10 +3,12 @@
 
 #include <QDialog>
 #include <QString>
+#include <QCloseEvent>
 
 class Library;
 class QLineEdit;
 class QPushButton;
+class QComboBox;
 class QTableWidget;
 class QTableWidgetItem;
 namespace Ui { class BorrowDialog; }
@@ -25,8 +27,10 @@ private slots:
     void searchRecords();
     void showAllRecords();
     void openBorrowFile();
-    void saveBorrowFile();
+    bool saveBorrowFile();
     void openReaderFile();
+    void sortRecords();
+    void sortRecordsDescending();
 
 private:
     void buildInterface();
@@ -35,6 +39,7 @@ private:
     bool loadBorrowFile(const QString& filePath, bool showMessages);
     bool loadReaderFile(const QString& filePath, bool showMessages);
     QString findDefaultFile(const QString& fileName) const;
+    void closeEvent(QCloseEvent *event) override;
 
     Library& m_library;
     QTableWidget *m_borrowTable;
@@ -45,8 +50,11 @@ private:
     QLineEdit *m_dueDateEdit;
     QLineEdit *m_searchEdit;
     QPushButton *m_readerFileButton;
+    QComboBox *m_sortColumn;
+    QPushButton *m_sortButton;
     QString m_borrowFilePath;
     QString m_readerFilePath;
+    bool m_sortDescending = false;
     Ui::BorrowDialog *ui;
 };
 

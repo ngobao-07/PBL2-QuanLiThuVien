@@ -26,6 +26,23 @@ namespace{
     string toString(const QString& value){
         return value.toStdString();
     }
+
+    QString findDataDirectory(){
+        QStringList startPaths;
+        startPaths << QDir::currentPath() << QCoreApplication::applicationDirPath();
+        for(const QString& startPath : startPaths){
+            QDir directory(startPath);
+            for(int depth = 0; depth < 7; ++depth){
+                if(QFileInfo::exists(directory.filePath("data"))){
+                    return QDir::cleanPath(directory.filePath("data"));
+                }
+                if(!directory.cdUp()){
+                    break;
+                }
+            }
+        }
+        return QString();
+    }
 }
 
 MainWindow::MainWindow(Library& library, QWidget *parent) :
@@ -95,6 +112,7 @@ void MainWindow::on_btnAdd_clicked(){
     }
     renderBooks();
     clearBookForm();
+    m_library.markBooksDirty();
     if(addingBook){
         QMessageBox::information(this, "Thêm sách thành công", "Sách đã được thêm vào danh sách.");
     }
@@ -129,6 +147,7 @@ void MainWindow::on_btnSave_clicked(){
         QMessageBox::critical(this, "Lỗi lưu tệp", QString::fromStdString(error));
         return;
     }
+    m_library.markBooksSaved();
     QMessageBox::information(this, "Đã lưu", "Danh sách đã được lưu.");
 }
 
@@ -144,6 +163,7 @@ void MainWindow::on_btnReload_clicked(){
     }
     renderBooks();
     clearBookForm();
+    m_library.markBooksSaved();
     QMessageBox::information(this, "Đã đọc tệp", "Danh sách sách đã được tải.");
 }
 
@@ -221,7 +241,16 @@ void MainWindow::on_btnClear_clicked(){
 
 void MainWindow::on_btnSort_clicked(){
     const int sortColumn = ui->comboSortColumn->currentIndex();
-    m_library.books().sortByColumn(sortColumn);
+    m_library.books().sortByColumn(sortColumn, false);
+    m_library.markBooksDirty();
+    renderBooks();
+    on_btnSearch_clicked();
+}
+
+void MainWindow::on_btnSortDescending_clicked(){
+    const int sortColumn = ui->comboSortColumn->currentIndex();
+    m_library.books().sortByColumn(sortColumn, true);
+    m_library.markBooksDirty();
     renderBooks();
     on_btnSearch_clicked();
 }
@@ -271,4 +300,65 @@ void MainWindow::renderBooks(){
         }
         ui->tableBooks->setRowHidden(row, false);
     }
+}
+
+void MainWindow::closeEvent(QCloseEvent *event){
+    if(!m_library.hasUnsavedChanges()){
+        event->accept();
+        return;
+    }
+
+    QMessageBox confirmation(
+        QMessageBox::Question,
+        "Dữ liệu chưa được lưu",
+        "Bạn có dữ liệu chưa lưu. Bạn có muốn lưu trước khi thoát không?",
+        QMessageBox::NoButton,
+        this
+    );
+    QPushButton *saveButton = confirmation.addButton("Lưu", QMessageBox::YesRole);
+    confirmation.addButton("Không lưu", QMessageBox::DestructiveRole);
+    confirmation.addButton("Hủy", QMessageBox::RejectRole);
+    confirmation.exec();
+
+    if(confirmation.clickedButton() == saveButton){
+        if(saveAllChanges()){
+            event->accept();
+        }else{
+            event->ignore();
+        }
+    }else if(confirmation.clickedButton()->text() == "Không lưu"){
+        event->accept();
+    }else{
+        event->ignore();
+    }
+}
+
+bool MainWindow::saveAllChanges(){
+    const QString dataDirectory = findDataDirectory();
+    if(dataDirectory.isEmpty()){
+        QMessageBox::critical(this, "Không thể lưu", "Không tìm thấy thư mục data của chương trình.");
+        return false;
+    }
+
+    string error;
+    if(m_library.hasUnsavedBooks()
+        && !m_library.books().saveToFile(dataDirectory.toStdString() + "/books.txt", error)){
+        QMessageBox::critical(this, "Lỗi lưu danh sách sách", QString::fromStdString(error));
+        return false;
+    }
+    if(m_library.hasUnsavedReaders()
+        && !m_library.readers().saveToFile(dataDirectory.toStdString() + "/readers.txt", error)){
+        QMessageBox::critical(this, "Lỗi lưu danh sách độc giả", QString::fromStdString(error));
+        return false;
+    }
+    if(m_library.hasUnsavedBorrows()
+        && !m_library.borrows().saveToFile(dataDirectory.toStdString() + "/borrow_slips.txt", error)){
+        QMessageBox::critical(this, "Lỗi lưu danh sách phiếu mượn", QString::fromStdString(error));
+        return false;
+    }
+
+    m_library.markBooksSaved();
+    m_library.markReadersSaved();
+    m_library.markBorrowsSaved();
+    return true;
 }

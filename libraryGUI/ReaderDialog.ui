@@ -54,6 +54,7 @@ QHeaderView::section { background: #30343c; color: #f3f4f6; padding: 9px; border
      <item><spacer name="toolsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
      <item><widget class="QComboBox" name="m_sortColumn"><item><property name="text"><string>Mã độc giả</string></property></item><item><property name="text"><string>Họ và tên</string></property></item><item><property name="text"><string>Ngày sinh</string></property></item><item><property name="text"><string>Địa chỉ</string></property></item><item><property name="text"><string>Số điện thoại</string></property></item></widget></item>
      <item><widget class="QPushButton" name="sortButton"><property name="text"><string>Sắp xếp A-Z</string></property></widget></item>
+     <item><widget class="QPushButton" name="sortDescendingButton"><property name="text"><string>Giảm dần</string></property></widget></item>
      <item><widget class="QPushButton" name="editButton"><property name="text"><string>Sửa</string></property></widget></item>
      <item><widget class="QPushButton" name="deleteButton"><property name="text"><string>Xóa</string></property></widget></item>
     </layout>

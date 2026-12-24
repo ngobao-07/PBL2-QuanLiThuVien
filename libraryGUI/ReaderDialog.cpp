@@ -80,6 +80,7 @@ void ReaderDialog::buildInterface(){
     connect(m_searchEdit, &QLineEdit::returnPressed, this, &ReaderDialog::searchReaders);
     connect(ui->showAllButton, &QPushButton::clicked, this, &ReaderDialog::showAllReaders);
     connect(ui->sortButton, &QPushButton::clicked, this, &ReaderDialog::sortReaders);
+    connect(ui->sortDescendingButton, &QPushButton::clicked, this, &ReaderDialog::sortReadersDescending);
     connect(ui->editButton, &QPushButton::clicked, this, &ReaderDialog::loadSelectedReader);
     connect(ui->deleteButton, &QPushButton::clicked, this, &ReaderDialog::deleteSelectedReader);
     connect(m_readerTable, &QTableWidget::cellDoubleClicked, this, &ReaderDialog::onReaderCellDoubleClicked);
@@ -110,6 +111,7 @@ void ReaderDialog::addOrUpdateReader(){
         QMessageBox::warning(this, "Không thể lưu độc giả", QString::fromStdString(error));
         return;
     }
+    m_library.markReadersDirty();
     renderReaders();
     clearForm();
 }
@@ -168,7 +170,15 @@ void ReaderDialog::showAllReaders(){
 }
 
 void ReaderDialog::sortReaders(){
-    m_library.readers().sortByColumn(m_sortColumn->currentIndex());
+    m_library.readers().sortByColumn(m_sortColumn->currentIndex(), false);
+    m_library.markReadersDirty();
+    renderReaders();
+    clearForm();
+}
+
+void ReaderDialog::sortReadersDescending(){
+    m_library.readers().sortByColumn(m_sortColumn->currentIndex(), true);
+    m_library.markReadersDirty();
     renderReaders();
     clearForm();
 }
@@ -183,7 +193,7 @@ void ReaderDialog::openReaderFile(){
     }
 }
 
-void ReaderDialog::saveReaderFile(){
+bool ReaderDialog::saveReaderFile(){
     const QString filePath = QFileDialog::getSaveFileName(
         this,
         "Lưu danh sách độc giả",
@@ -191,16 +201,18 @@ void ReaderDialog::saveReaderFile(){
         "Tệp văn bản (*.txt)"
     );
     if(filePath.isEmpty()){
-        return;
+        return false;
     }
 
     string error;
     if(!m_library.readers().saveToFile(filePath.toStdString(), error)){
         QMessageBox::critical(this, "Lỗi lưu tệp", QString::fromStdString(error));
-        return;
+        return false;
     }
     m_filePath = filePath;
+    m_library.markReadersSaved();
     QMessageBox::information(this, "Đã lưu", "Danh sách độc giả đã được lưu.");
+    return true;
 }
 
 void ReaderDialog::clearForm(){
@@ -279,4 +291,35 @@ void ReaderDialog::setEditingRow(int row){
 
 void ReaderDialog::onReaderCellDoubleClicked(int row, int){
     setEditingRow(row);
+}
+
+void ReaderDialog::closeEvent(QCloseEvent *event){
+    if(!m_library.hasUnsavedReaders()){
+        event->accept();
+        return;
+    }
+
+    QMessageBox confirmation(
+        QMessageBox::Question,
+        "Chưa lưu dữ liệu độc giả",
+        "Danh sách độc giả có thay đổi chưa lưu. Bạn có muốn lưu không?",
+        QMessageBox::NoButton,
+        this
+    );
+    QPushButton *saveButton = confirmation.addButton("Lưu", QMessageBox::YesRole);
+    confirmation.addButton("Không lưu", QMessageBox::DestructiveRole);
+    confirmation.addButton("Hủy", QMessageBox::RejectRole);
+    confirmation.exec();
+
+    if(confirmation.clickedButton() == saveButton){
+        if(saveReaderFile()){
+            event->accept();
+        }else{
+            event->ignore();
+        }
+    }else if(confirmation.clickedButton()->text() == "Không lưu"){
+        event->accept();
+    }else{
+        event->ignore();
+    }
 }

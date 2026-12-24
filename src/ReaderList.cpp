@@ -226,7 +226,7 @@ bool ReaderList::removeRecordById(const string& id){
     return true;
 }
 
-void ReaderList::sortByColumn(int column){
+void ReaderList::sortByColumn(int column, bool descending){
     if(column < 0 || column >= 5){
         return;
     }
@@ -235,7 +235,10 @@ void ReaderList::sortByColumn(int column){
     while(swapped){
         swapped = false;
         for(ReaderNode* current = head; current != nullptr && current->next != nullptr; current = current->next){
-            if(readerComesAfter(current->data, current->next->data, column)){
+            const bool shouldSwap = descending
+                ? readerComesAfter(current->next->data, current->data, column)
+                : readerComesAfter(current->data, current->next->data, column);
+            if(shouldSwap){
                 Reader temporary = current->data;
                 current->data = current->next->data;
                 current->next->data = temporary;

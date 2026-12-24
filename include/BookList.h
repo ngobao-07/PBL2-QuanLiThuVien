@@ -17,6 +17,6 @@ class BookList : public LinkedList<Book>{
        bool removeRecordById(const string& id);
        bool loadFromFile(const string& filePath, string& error);
        bool saveToFile(const string& filePath, string& error) const;
-       void sortByColumn(int column);
+       void sortByColumn(int column, bool descending = false);
 
 };

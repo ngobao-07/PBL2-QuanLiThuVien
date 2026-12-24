@@ -33,6 +33,21 @@ namespace{
 
 int main(int argc, char *argv[]){
     QApplication a(argc, argv);
+    a.setStyleSheet(
+        "QMessageBox {"
+        "  min-width: 480px;"
+        "  min-height: 180px;"
+        "}"
+        "QMessageBox QLabel {"
+        "  min-width: 430px;"
+        "  font-size: 12pt;"
+        "}"
+        "QMessageBox QPushButton {"
+        "  min-width: 90px;"
+        "  min-height: 32px;"
+        "  font-size: 11pt;"
+        "}"
+    );
     Library library;
     string error;
     QString filePath = findDataFile("books.txt");

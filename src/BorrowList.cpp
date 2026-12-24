@@ -7,6 +7,31 @@
 
 using namespace std;
 
+namespace{
+    bool borrowComesAfter(const BorrowSlip& left, const BorrowSlip& right, int column){
+        string leftValue;
+        string rightValue;
+        if(column == 0){ leftValue = left.getSlipID(); rightValue = right.getSlipID(); }
+        else if(column == 1){ leftValue = left.getReaderID(); rightValue = right.getReaderID(); }
+        else if(column == 2){ leftValue = left.getBookID(); rightValue = right.getBookID(); }
+        else if(column == 3){ leftValue = left.getBorrowDate(); rightValue = right.getBorrowDate(); }
+        else if(column == 4){ leftValue = left.getDueDate(); rightValue = right.getDueDate(); }
+        else if(column == 5){ leftValue = left.getReturnDate(); rightValue = right.getReturnDate(); }
+        else { leftValue = left.getStatus(); rightValue = right.getStatus(); }
+
+        if(column >= 3 && column <= 5){
+            const string leftDate = leftValue.size() == 10
+                ? leftValue.substr(6, 4) + leftValue.substr(3, 2) + leftValue.substr(0, 2)
+                : leftValue;
+            const string rightDate = rightValue.size() == 10
+                ? rightValue.substr(6, 4) + rightValue.substr(3, 2) + rightValue.substr(0, 2)
+                : rightValue;
+            return leftDate > rightDate;
+        }
+        return normalizeIdentifier(leftValue) > normalizeIdentifier(rightValue);
+    }
+}
+
 vector<BorrowSlip> BorrowList::records() const{
     vector<BorrowSlip> result;
     for(const BorrowNode* current = head; current != nullptr; current = current->next){
@@ -138,6 +163,28 @@ bool BorrowList::removeRecordById(const string& id){
         delete current;
     }
     return true;
+}
+
+void BorrowList::sortByColumn(int column, bool descending){
+    if(column < 0 || column >= 7){
+        return;
+    }
+
+    bool swapped = true;
+    while(swapped){
+        swapped = false;
+        for(BorrowNode* current = head; current != nullptr && current->next != nullptr; current = current->next){
+            const bool shouldSwap = descending
+                ? borrowComesAfter(current->next->data, current->data, column)
+                : borrowComesAfter(current->data, current->next->data, column);
+            if(shouldSwap){
+                BorrowSlip temporary = current->data;
+                current->data = current->next->data;
+                current->next->data = temporary;
+                swapped = true;
+            }
+        }
+    }
 }
 
 bool BorrowList::saveToFile(const string& filePath, string& error) const{

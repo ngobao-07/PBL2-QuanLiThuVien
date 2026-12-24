@@ -214,7 +214,7 @@ bool BookList::removeRecordById(const string& id){
     return true;
 }
 
-void BookList::sortByColumn(int column){
+void BookList::sortByColumn(int column, bool descending){
     if(column < 0 || column >= 6){
         return;
     }
@@ -223,7 +223,10 @@ void BookList::sortByColumn(int column){
     while(swapped){
         swapped = false;
         for(BookNode* current = head; current != nullptr && current->next != nullptr; current = current->next){
-            if(bookComesAfter(current->data, current->next->data, column)){
+            const bool shouldSwap = descending
+                ? bookComesAfter(current->next->data, current->data, column)
+                : bookComesAfter(current->data, current->next->data, column);
+            if(shouldSwap){
                 Book temporary = current->data;
                 current->data = current->next->data;
                 current->next->data = temporary;
