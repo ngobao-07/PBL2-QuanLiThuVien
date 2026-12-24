@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include <QString>
+#include <QCloseEvent>
 
 class Library;
 class QComboBox;
@@ -25,8 +26,9 @@ private slots:
     void searchReaders();
     void showAllReaders();
     void sortReaders();
+    void sortReadersDescending();
     void openReaderFile();
-    void saveReaderFile();
+    bool saveReaderFile();
     void clearForm();
     void onReaderCellDoubleClicked(int row, int column);
 
@@ -36,6 +38,7 @@ private:
     bool loadFile(const QString& filePath, bool showMessages);
     QString findDefaultFile(const QString& fileName) const;
     void setEditingRow(int row);
+    void closeEvent(QCloseEvent *event) override;
 
     Library& m_library;
     QLineEdit *m_idEdit;
@@ -49,6 +52,7 @@ private:
     QPushButton *m_saveFormButton;
     QString m_filePath;
     int m_editingRow;
+    bool m_sortDescending = false;
     Ui::ReaderDialog *ui;
 };
 

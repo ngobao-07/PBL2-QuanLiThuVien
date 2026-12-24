@@ -18,6 +18,7 @@
 #include <QPushButton>
 #include <QTableWidget>
 #include <QTableWidgetItem>
+#include <QComboBox>
 #include <QVBoxLayout>
 #include "../include/Library.h"
 #include <cstddef>
@@ -43,6 +44,8 @@ BorrowDialog::BorrowDialog(Library& library, QWidget *parent) :
     m_dueDateEdit(nullptr),
     m_searchEdit(nullptr),
     m_readerFileButton(nullptr),
+    m_sortColumn(nullptr),
+    m_sortButton(nullptr),
     ui(nullptr){
     buildInterface();
     m_readerFilePath = findDefaultFile("readers.txt");
@@ -66,6 +69,8 @@ void BorrowDialog::buildInterface(){
     m_dueDateEdit = ui->m_dueDateEdit;
     m_searchEdit = ui->m_searchEdit;
     m_readerFileButton = ui->m_readerFileButton;
+    m_sortColumn = ui->m_sortColumn;
+    m_sortButton = ui->sortButton;
 
     m_borrowTable->setColumnCount(7);
     m_borrowTable->setHorizontalHeaderLabels(
@@ -83,6 +88,20 @@ void BorrowDialog::buildInterface(){
     connect(ui->deleteButton, &QPushButton::clicked, this, &BorrowDialog::deleteBorrow);
     connect(ui->openButton, &QPushButton::clicked, this, &BorrowDialog::openBorrowFile);
     connect(ui->saveButton, &QPushButton::clicked, this, &BorrowDialog::saveBorrowFile);
+    connect(m_sortButton, &QPushButton::clicked, this, &BorrowDialog::sortRecords);
+    connect(ui->sortDescendingButton, &QPushButton::clicked, this, &BorrowDialog::sortRecordsDescending);
+}
+
+void BorrowDialog::sortRecords(){
+    m_library.borrows().sortByColumn(m_sortColumn->currentIndex(), false);
+    m_library.markBorrowsDirty();
+    renderRecords();
+}
+
+void BorrowDialog::sortRecordsDescending(){
+    m_library.borrows().sortByColumn(m_sortColumn->currentIndex(), true);
+    m_library.markBorrowsDirty();
+    renderRecords();
 }
 
 void BorrowDialog::addBorrow(){
@@ -177,7 +196,7 @@ void BorrowDialog::openBorrowFile(){
     }
 }
 
-void BorrowDialog::saveBorrowFile(){
+bool BorrowDialog::saveBorrowFile(){
     const QString filePath = QFileDialog::getSaveFileName(
         this,
         "Lưu danh sách phiếu mượn",
@@ -185,17 +204,19 @@ void BorrowDialog::saveBorrowFile(){
         "Tệp văn bản (*.txt)"
     );
     if(filePath.isEmpty()){
-        return;
+        return false;
     }
 
     string error;
     if(!m_library.borrows().saveToFile(filePath.toStdString(), error)){
         QMessageBox::critical(this, "Lỗi lưu tệp", QString::fromStdString(error));
-        return;
+        return false;
     }
 
     m_borrowFilePath = filePath;
+    m_library.markBorrowsSaved();
     QMessageBox::information(this, "Đã lưu", "Danh sách phiếu mượn đã được lưu.");
+    return true;
 }
 
 void BorrowDialog::openReaderFile(){
@@ -283,5 +304,37 @@ QString BorrowDialog::findDefaultFile(const QString& fileName) const{
         }
     }
     return QString();
+}
+
+void BorrowDialog::closeEvent(QCloseEvent *event){
+    if(!m_library.hasUnsavedBorrows() && !m_library.hasUnsavedBooks()){
+        event->accept();
+        return;
+    }
+
+    QMessageBox confirmation(
+        QMessageBox::Question,
+        "Chưa lưu dữ liệu mượn sách",
+        "Danh sách phiếu mượn hoặc tình trạng sách có thay đổi chưa lưu. Bạn có muốn lưu không?",
+        QMessageBox::NoButton,
+        this
+    );
+    QPushButton *saveButton = confirmation.addButton("Lưu", QMessageBox::YesRole);
+    confirmation.addButton("Không lưu", QMessageBox::DestructiveRole);
+    confirmation.addButton("Hủy", QMessageBox::RejectRole);
+    confirmation.exec();
+
+    if(confirmation.clickedButton() == saveButton){
+        if(saveBorrowFile()){
+            m_library.markBooksSaved();
+            event->accept();
+        }else{
+            event->ignore();
+        }
+    }else if(confirmation.clickedButton()->text() == "Không lưu"){
+        event->accept();
+    }else{
+        event->ignore();
+    }
 }
 

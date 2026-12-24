@@ -110,6 +110,7 @@ bool Library::loadBooksFromFile(const string& filePath, string& error){
     for(const Book& book : loadedRecords){
         bookList.insertLast(book);
     }
+    markBooksSaved();
     error.clear();
     return true;
 }
@@ -130,6 +131,7 @@ bool Library::loadReadersFromFile(const string& filePath, string& error){
     for(const Reader& reader : loadedRecords){
         readerList.insertLast(reader);
     }
+    markReadersSaved();
     error.clear();
     return true;
 }
@@ -151,6 +153,7 @@ bool Library::loadBorrowSlipsFromFile(const string& filePath, string& error){
         borrowList.insertLast(slip);
     }
     applyInventoryUpdates(bookList, inventoryUpdates);
+    markBorrowsSaved();
     error.clear();
     return true;
 }
@@ -167,7 +170,11 @@ bool Library::removeBook(const string& id, string& error){
             return false;
         }
     }
-    return bookList.removeRecordById(id);
+    if(bookList.removeRecordById(id)){
+        markBooksDirty();
+        return true;
+    }
+    return false;
 }
 
 bool Library::removeReader(const string& id, string& error){
@@ -182,7 +189,11 @@ bool Library::removeReader(const string& id, string& error){
             return false;
         }
     }
-    return readerList.removeRecordById(id);
+    if(readerList.removeRecordById(id)){
+        markReadersDirty();
+        return true;
+    }
+    return false;
 }
 
 bool Library::createBorrow(const BorrowSlip& slip, string& error){
@@ -260,6 +271,7 @@ bool Library::createBorrow(const BorrowSlip& slip, string& error){
         return false;
     }
     book->setAvailableQuantity(book->getAvailableQuantity() - 1);
+    markBorrowsDirty();
     return true;
 }
 
@@ -291,6 +303,8 @@ bool Library::returnBorrow(const string& slipId, const string& returnDate, strin
     slip->setReturnDate(returnDate);
     slip->setStatus("Da Tra");
     book->setAvailableQuantity(book->getAvailableQuantity() + 1);
+    markBorrowsDirty();
+    markBooksDirty();
     return true;
 }
 
@@ -321,5 +335,47 @@ bool Library::removeBorrow(const string& slipId, string& error){
     if(book != nullptr){
         book->setAvailableQuantity(book->getAvailableQuantity() + 1);
     }
+    markBorrowsDirty();
+    markBooksDirty();
     return true;
+}
+
+bool Library::hasUnsavedBooks() const{
+    return booksDirty;
+}
+
+bool Library::hasUnsavedReaders() const{
+    return readersDirty;
+}
+
+bool Library::hasUnsavedBorrows() const{
+    return borrowsDirty;
+}
+
+bool Library::hasUnsavedChanges() const{
+    return booksDirty || readersDirty || borrowsDirty;
+}
+
+void Library::markBooksDirty(){
+    booksDirty = true;
+}
+
+void Library::markReadersDirty(){
+    readersDirty = true;
+}
+
+void Library::markBorrowsDirty(){
+    borrowsDirty = true;
+}
+
+void Library::markBooksSaved(){
+    booksDirty = false;
+}
+
+void Library::markReadersSaved(){
+    readersDirty = false;
+}
+
+void Library::markBorrowsSaved(){
+    borrowsDirty = false;
 }

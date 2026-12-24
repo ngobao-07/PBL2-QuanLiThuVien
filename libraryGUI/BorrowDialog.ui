@@ -51,6 +51,9 @@ QHeaderView::section { background: #30343c; color: #f3f4f6; padding: 9px; border
      <item><widget class="QPushButton" name="searchButton"><property name="text"><string>Tìm</string></property></widget></item>
      <item><widget class="QPushButton" name="showAllButton"><property name="text"><string>Hiện tất cả</string></property></widget></item>
      <item><spacer name="searchSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QComboBox" name="m_sortColumn"><item><property name="text"><string>Mã phiếu</string></property></item><item><property name="text"><string>Mã độc giả</string></property></item><item><property name="text"><string>Mã sách</string></property></item><item><property name="text"><string>Ngày mượn</string></property></item><item><property name="text"><string>Hạn trả</string></property></item><item><property name="text"><string>Ngày trả</string></property></item><item><property name="text"><string>Trạng thái</string></property></item></widget></item>
+     <item><widget class="QPushButton" name="sortButton"><property name="text"><string>Tăng dần</string></property></widget></item>
+     <item><widget class="QPushButton" name="sortDescendingButton"><property name="text"><string>Giảm dần</string></property></widget></item>
      <item><widget class="QPushButton" name="returnButton"><property name="text"><string>Trả sách</string></property></widget></item>
      <item><widget class="QPushButton" name="deleteButton"><property name="text"><string>Xóa phiếu</string></property></widget></item>
      <item><widget class="QPushButton" name="openButton"><property name="text"><string>Mở phiếu</string></property></widget></item>

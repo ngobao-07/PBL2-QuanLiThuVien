@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QString>
+#include <QCloseEvent>
 
 class Library;
 
@@ -38,6 +39,7 @@ private slots:
     void on_btnClear_clicked();
 
     void on_btnSort_clicked();
+    void on_btnSortDescending_clicked();
 
     void on_btnBorrowManagement_clicked();
 
@@ -46,9 +48,12 @@ private slots:
 private:
     void clearBookForm();
     void renderBooks();
+    void closeEvent(QCloseEvent *event) override;
+    bool saveAllChanges();
 
     Ui::MainWindow *ui;
     Library& m_library;
     int editingRow = -1;
+    bool m_sortDescending = false;
 };
 #endif // MAINWINDOW_H
